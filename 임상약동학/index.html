@@ -169,6 +169,7 @@
 
 <script>
     // 0. 2025-2023 기말 임상약동학 (총 64문항: 2025 기말 45문항 + 미출제 기출 19문항)
+    // 0. 2025-2023 기말 임상약동학 (총 64문항: 2025 기말 45문항 + 미출제 기출 19문항)
     const final2025to2023QuizData = [
             {
                     "guideline": "[2025 기말 1번 | 중복: 24중-40, 23기말-3]",
@@ -179,7 +180,8 @@
                             "Aminoglycosides have extensive tissue distribution",
                             "Aminoglycosides are primarily eliminated by hepatic metabolism"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: Aminoglycoside는 수용성이 높고 지용성이 낮아 지방조직 등 조직 분포가 제한적(V<sub>d</sub> ≈ 0.25 L/kg)이며, 경구 생체이용률 < 0.01로 거의 흡수되지 않고 대부분 신장으로 배설됩니다. (출처: 9주차 12p, 17–19p)"
             },
             {
                     "guideline": "[2025 기말 2번 | 중복: 24중-41, 23기말-1, 22기말-42]",
@@ -190,7 +192,8 @@
                             "400 mg once daily",
                             "500 mg once daily"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "풀이: CrCl(CG, 여성 ×0.85) = (140 − 52) × 70 / (72 × 1.2) × 0.85 = 60.6 mL/min → CrCl > 60 mL/min이므로 7 mg/kg q24h 적용 → 7 × 70 = 490 mg ≈ 500 mg once daily (출처: 9주차 AG p.18, 21–22)"
             },
             {
                     "guideline": "[2025 기말 3번 | 중복: 24중-42, 23기말-4, 22기말-39]",
@@ -201,7 +204,8 @@
                             "Increased concentration-dependent bacterial killing",
                             "Decreased post-antibiotic effect"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: Aminoglycoside는 농도 의존적 살균력(concentration-dependent bacterial killing)과 긴 PAE(post-antibiotic effect)를 가지며, 1일 1회 고용량 투여 시 투약 간격 동안 세균의 적응 내성(adaptive resistance)도 감소합니다. (출처: 9주차 13–14p)"
             },
             {
                     "guideline": "[2025 기말 4번 | 중복: 24중-43, 23기말-6 (선지 변형)]",
@@ -214,7 +218,7 @@
                             "Just before the next dose"
                     ],
                     "answer": 1,
-                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 이전 기출(60 min after start) 정답 번호가 잘못 남은 오류이며, 주입 종료 후 30~60분 뒤 채혈이 맞습니다."
+                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 이전 기출(60 min after start) 정답 번호가 잘못 남은 오류이며, 주입 종료 후 30~60분 뒤 채혈이 맞습니다. (출처: 9주차 25p)"
             },
             {
                     "guideline": "[2025 기말 5번 | 신규 (24중-44, 23기말-7 변형)]",
@@ -225,7 +229,8 @@
                             "Hepatotoxicity",
                             "QT prolongation"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: Aminoglycoside의 대표적인 용량 제한 독성(dose-limiting toxicity)은 신독성(nephrotoxicity, trough > 2 mg/L 시 위험 증가)과 이독성(ototoxicity)입니다. (출처: 9주차 16p)"
             },
             {
                     "guideline": "[2025 기말 6번 | 신규]",
@@ -236,7 +241,8 @@
                             "Community-acquired pneumonia",
                             "Urinary tract infection caused by <i>E. coli</i>"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: Enterococcal endocarditis(장구균 심내막염) 치료 시 세포벽 합성 억제제(β-lactam 또는 vancomycin)가 세균 세포벽 투과성을 높여 aminoglycoside의 세포 내 유입을 촉진하므로 상승작용(synergy)을 위해 병용합니다."
             },
             {
                     "guideline": "[2025 기말 7번 | 신규]",
@@ -247,7 +253,8 @@
                             "V<sub>d</sub> will decrease due to impaired renal clearance",
                             "V<sub>d</sub> will increase due to expansion of extracellular fluid"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: Gentamicin은 친수성 약물로 주로 세포외액(ECF)에 분포합니다. 복수(ascites)나 말초부종(peripheral edema) 등 제3공간 체액이 증가하면 V<sub>d</sub>가 증가합니다. (출처: 9주차 p.17)"
             },
             {
                     "guideline": "[2025 기말 8번 | 신규]",
@@ -258,7 +265,8 @@
                             "Add a β-lactam antibiotic",
                             "Increase the dose"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: Trough 농도가 목표치(< 1 mg/L)보다 높은 4.2 mg/L인 경우 다음 투여 전까지 약물이 충분히 소실되도록 투여 간격(dosing interval)을 연장합니다. (출처: 9주차 20–21p)"
             },
             {
                     "guideline": "[2025 기말 9번 | 중복: 24기말-1, 23기말-8, 22기말-1]",
@@ -272,7 +280,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: 기존 급성신손상(AKI) 병력, 높은 AUC(과다 노출), 신독성 약물(gentamicin 등 aminoglycoside) 병용 모두 vancomycin 관련 신독성의 위험인자입니다. (출처: 9주차 46p / 2020 Vancomycin 가이드라인 p.838)"
             },
             {
                     "guideline": "[2025 기말 10번 | 중복: 24기말-2, 23기말-9, 22기말-2]",
@@ -286,7 +295,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: 화상 환자, 패혈성 쇼크(중증 감염), 신기능 저하 환자는 V<sub>d</sub>와 청소율 변동 및 약물 축적 위험이 커서 vancomycin 혈중농도 모니터링이 권장됩니다. (출처: 10주차 p.8)"
             },
             {
                     "guideline": "[2025 기말 11번 | 중복: 24기말-3, 23기말-10, 22기말-3]",
@@ -301,7 +311,7 @@
                             "1, 2, 3"
                     ],
                     "answer": 1,
-                    "explanation": "정오 참고: 선지 1은 30분 이내(within 30 min), 선지 3은 Minimum 60분 이상이므로 오답입니다. 일부 24기말 족보의 5번 표기는 오류입니다."
+                    "explanation": "정오 참고: 선지 1은 30분 이내(within 30 min), 선지 3은 Minimum 60분 이상이므로 오답입니다. 일부 24기말 족보의 5번 표기는 오류입니다. (출처: 10주차 p.21, IDSA 가이드라인 p.844)"
             },
             {
                     "guideline": "[2025 기말 12번 | 중복: 24기말-4, 23기말-11, 22기말-4]",
@@ -315,7 +325,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: 1) 조직 침투는 염증과 질환 상태에 영향을 받습니다(O). 2) 당뇨병 환자의 피부 조직 침투는 비당뇨 환자보다 낮습니다(lower)(X). 3) 중환자의 blood:ELF 침투 비율은 6:1입니다(X). (출처: 10주차 p.17)"
             },
             {
                     "guideline": "[2025 기말 13번 | 중복: 24기말-5, 23기말-12, 22기말-5]",
@@ -328,7 +339,8 @@
                             "> 600 (assuming a vancomycin MIC<sub>BMD</sub> of 1 mg/L)",
                             "> 600 (assuming a vancomycin MIC<sub>BMD</sub> of 2 mg/L)"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: 2020 ASHP/IDSA/PIDS/SIDP 가이드라인에 따르면 중증 MRSA 감염 시 vancomycin MIC<sub>BMD</sub> 1 mg/L를 가정할 때 목표 AUC/MIC<sub>BMD</sub>는 400–600입니다. (출처: 10주차 26p)"
             },
             {
                     "guideline": "[2025 기말 14번 | 중복: 24기말-6, 23기말-13, 22기말-6]",
@@ -341,7 +353,8 @@
                             "> 20 mg/kg (based on ideal body weight)",
                             "> 20 mg/kg (based on actual body weight)"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: 신기능 정상 성인의 중증 MRSA 감염 시 실제 체중(actual body weight, ABW) 기준 15–20 mg/kg을 8–12시간마다 간헐적 정맥주입합니다. (출처: 10주차 12p)"
             },
             {
                     "guideline": "[2025 기말 15번 | 중복: 24기말-7, 23기말-14]",
@@ -352,7 +365,8 @@
                             "Proportionally lower",
                             "Disproportionally lower"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: Phenytoin은 포화 가능한 Michaelis-Menten 비선형 약동학을 따르므로 대사 능력이 포화되면 용량 증가 시 혈중농도가 선형 예측보다 불균형적으로 크게(disproportionally higher) 상승합니다. (출처: 11주차 4p / Antiepileptic Drugs p.14)"
             },
             {
                     "guideline": "[2025 기말 16번 | 중복: 24기말-8, 23기말-15, 22기말-7·10]",
@@ -367,7 +381,7 @@
                             "1, 2, 3"
                     ],
                     "answer": 6,
-                    "explanation": "정오 참고: 2022 족보에는 4) 1, 2로 표기된 기록이 있으나, 저알부민혈증에서 free 농도 모니터링이 타당하므로 23~25 기출 해설 기준 7번이 정답입니다."
+                    "explanation": "정오 참고: 2022 족보에는 4) 1, 2로 표기된 기록이 있으나, 저알부민혈증에서 free 농도 모니터링이 타당하므로 23~25 기출 해설 기준 7번이 정답입니다. (출처: 11주차 필기 p.2, 20)"
             },
             {
                     "guideline": "[2025 기말 17번 | 중복: 24기말-9, 23기말-16, 22기말-8]",
@@ -378,7 +392,8 @@
                             "Concentration will decrease by only 50% because phenytoin clearance is nonlinear above the K<sub>m</sub>",
                             "Concentration will be more than double because phenytoin clearance is nonlinear above the K<sub>m</sub>"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "풀이: 정상상태에서 투여속도 = V<sub>max</sub>·C / (K<sub>m</sub> + C) → 200 = V<sub>max</sub> × 6 / (5 + 6)이므로 V<sub>max</sub> ≈ 367 mg/day입니다. 400 mg/day로 증량 시 V<sub>max</sub>를 초과하며 K<sub>m</sub>(5 mg/L) 이상 구간에서 비선형 약동학을 보이므로 혈중농도가 2배 이상 급증합니다. (출처: 11주차 p.5, 14–15)"
             },
             {
                     "guideline": "[2025 기말 18번 | 중복: 24기말-10, 23기말-17]",
@@ -390,7 +405,7 @@
                             "Increase the phenytoin dose by 25% due to increased seizure activity"
                     ],
                     "answer": 1,
-                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 오타이며, 신기능 저하에 따른 단백결합 감소이므로 total 및 unbound 농도 확인(2번)이 정답입니다."
+                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 오타이며, 신기능 저하에 따른 단백결합 감소이므로 total 및 unbound 농도 확인(2번)이 정답입니다. (출처: 11주차 16–17p, 37p)"
             },
             {
                     "guideline": "[2025 기말 19번 | 중복: 24기말-11, 23기말-18, 22기말-9]",
@@ -401,7 +416,8 @@
                             "10 to 20 mg/L, 2 to 3 mg/L",
                             "20 to 30 mg/L, 2 to 3 mg/L"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: 정상 신기능·단백 상태에서 phenytoin 치료범위는 total 10–20 mg/L, 활성형 free 1–2 mg/L (f<sub>u</sub> ≈ 0.1)입니다. CKD나 저알부민혈증 시 total 목표는 5–10 mg/L로 낮아지나 free 목표는 1–2 mg/L로 유지됩니다. (출처: 11주차 16p, 28p)"
             },
             {
                     "guideline": "[2025 기말 20번 | 신규 (24기말-12, 23기말-19 변형)]",
@@ -413,7 +429,7 @@
                             "LD = C<sub>ss</sub> × t<sub>1/2</sub>"
                     ],
                     "answer": 1,
-                    "explanation": "참고: 엄밀한 IV phenytoin sodium 계산식에는 염 계수 S = 0.92가 분모에 포함되나, 4개 선지 중 2번이 유일한 부하용량 공식입니다."
+                    "explanation": "참고: 엄밀한 IV phenytoin sodium 계산식에는 염 계수 S = 0.92가 분모에 포함되나, 4개 선지 중 2번이 유일한 부하용량 공식입니다. (출처: Antiepileptic Drugs 33p)"
             },
             {
                     "guideline": "[2025 기말 21번 | 신규]",
@@ -424,7 +440,8 @@
                             "Fosphenytoin is not converted to phenytoin in vivo",
                             "Fosphenytoin doses are typically expressed as phenytoin equivalents (PE)."
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: Fosphenytoin은 투약 오류 방지를 위해 phenytoin sodium과 1:1 환산 가능한 phenytoin equivalents(PE) 단위로 처방·표기합니다. Phenytoin sodium도 IV 투여가 가능하며, fosphenytoin은 체내에서 빠르게 phenytoin으로 전환되는 전구약물(F ≈ 1)입니다. (출처: 11주차 19p, 21p)"
             },
             {
                     "guideline": "[2025 기말 22번 | 신규]",
@@ -435,7 +452,8 @@
                             "Phenytoin clearance is increased",
                             "The patient has phenytoin resistance"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: 간경변과 저알부민혈증(albumin 2.1 g/dL)으로 인해 단백결합률이 감소하고 유리형(free) phenytoin 분율이 증가하여, total 농도(12 mg/L)는 정상 범위처럼 보여도 실제 활성형 농도가 높아 안진·운동실조 등 독성이 나타납니다. (출처: 10주차 필기 43p)"
             },
             {
                     "guideline": "[2025 기말 23번 | 중복: 24기말-13, 23기말-22, 22기말-15]",
@@ -447,7 +465,8 @@
                             "Transiently elevated serum digoxin concentrations during the distribution phase are associated with increased therapeutic or adverse effects.",
                             "All of the above statements are true."
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: Digoxin은 조직 결합률이 높아 V<sub>d</sub>가 크고(약 7.3 L/kg), 지방에는 거의 분포하지 않아 비만 시 IBW를 사용하며, 투여 후 6–8시간의 긴 분포기(distribution phase)가 있어 최대 약리효과까지 지연시간(lag time)이 존재합니다. (출처: 12주차(보강) 55–57p)"
             },
             {
                     "guideline": "[2025 기말 24번 | 중복: 24기말-14, 23기말-23, 22기말-16]",
@@ -461,7 +480,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 5
+                    "answer": 5,
+                    "explanation": "해설: Amiodarone(CL ×0.5)과 verapamil(CL ×0.75)은 P-gp 억제를 통해 digoxin의 신장 및 비신장 청소율을 모두 감소시킵니다. Levothyroxine은 갑상샘기능저하증을 교정하여 오히려 청소율을 증가시킵니다. (출처: 12주차(보강) p.23, 59p)"
             },
             {
                     "guideline": "[2025 기말 25번 | 중복: 24기말-15, 23기말-24, 22기말 동일]",
@@ -473,7 +493,7 @@
                             "Approximately 0.4 mg"
                     ],
                     "answer": 1,
-                    "explanation": "풀이 및 정오: 0.25 mg × 0.8 = IV dose × 1 → 0.2 mg (23기말 족보의 0.2 g 표기는 단위 오타)."
+                    "explanation": "풀이 및 정오: 0.25 mg × 0.8 = IV dose × 1 → 0.2 mg (23기말 족보의 0.2 g 표기는 단위 오타). (출처: 12주차(보강) 53p)"
             },
             {
                     "guideline": "[2025 기말 26번 | 중복: 24기말-17, 23기말-26]",
@@ -485,7 +505,7 @@
                             "206 mcg"
                     ],
                     "answer": 1,
-                    "explanation": "풀이: MD = (90 L/day × 0.8 mcg/L × 1 day) / (1 × 0.7) ≈ 102.9 mcg"
+                    "explanation": "풀이: MD = (90 L/day × 0.8 mcg/L × 1 day) / (1 × 0.7) ≈ 102.9 mcg (정제 F = 0.7, S = 1) (출처: Digoxin ppt p.32 / 13주차 필기 p.6)"
             },
             {
                     "guideline": "[2025 기말 27번 | 중복: 24기말-16, 23기말-25]",
@@ -499,7 +519,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: Phenytoin(CYP 유도제)은 theophylline 청소율을 증가시키고, cimetidine과 erythromycin(CYP 억제제)은 theophylline 청소율을 감소시킵니다. (출처: 12주차(보강) 22p)"
             },
             {
                     "guideline": "[2025 기말 28번 | 중복: 24기말-18, 23기말-27]",
@@ -512,7 +533,7 @@
                             "600 mg"
                     ],
                     "answer": 3,
-                    "explanation": "풀이: LD = (40 L × 10 mg/L) / (0.8 × 1) = 500 mg"
+                    "explanation": "풀이: LD = (40 L × 10 mg/L) / (0.8 × 1) = 500 mg (aminophylline 염 계수 S = 0.8, IV F = 1) (출처: 12주차(보강) 28–29p)"
             },
             {
                     "guideline": "[2025 기말 29번 | 신규]",
@@ -523,7 +544,8 @@
                             "Decreased clearance and increased risk of toxicity",
                             "Increased renal elimination"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: 중증 간경변 환자에서는 간 대사가 주 소실 경로인 theophylline의 청소율이 약 0.5배로 감소하여 혈중농도가 상승하고 독성 위험이 증가합니다. (출처: 12주차 21–22p)"
             },
             {
                     "guideline": "[2025 기말 30번 | 중복: 24기말-20, 23기말-29]",
@@ -537,7 +559,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: 흡연은 CYP1A2를 유도하여 비흡연자 대비 theophylline 청소율을 1.5–2배 증가시키고 반감기를 단축시킵니다. (출처: 12주차(보강) p.21)"
             },
             {
                     "guideline": "[2025 기말 31번 | 중복: 24기말-29, 23기말-38, 22기말-28]",
@@ -549,7 +572,7 @@
                             "AB needs dose adjustment for azathioprine due to the possible drug interactions with cyclosporine."
                     ],
                     "answer": 1,
-                    "explanation": "정오 참고: 23·24기말 원문에는 농도가 550 mg/L로 1,000배 잘못 표기되어 있으나 25기말에서 550 mcg/L로 정상화되었습니다."
+                    "explanation": "정오 참고: 23·24기말 원문에는 농도가 550 mg/L로 1,000배 잘못 표기되어 있으나 25기말에서 550 mcg/L로 정상화되었습니다. 유지요법 목표 trough(100–300 ng/mL)를 크게 초과하고 SCr이 2배 상승했으므로 신독성 가능성에 의한 cyclosporine 감량이 필요합니다. (출처: 13주차 특강2 p.52–55)"
             },
             {
                     "guideline": "[2025 기말 32번 | 중복: 24기말-21, 23기말-33]",
@@ -562,7 +585,7 @@
                             "500 mg every 8 hours"
                     ],
                     "answer": 1,
-                    "explanation": "풀이 및 정오: MD = 2 L/hr × 12.5 mg/L × 8 hr = 200 mg q8h (24기말 해설의 CL = 0.25 L/hr 계산식은 오류)."
+                    "explanation": "풀이 및 정오: MD = 2 L/hr × 12.5 mg/L × 8 hr = 200 mg q8h (24기말 해설의 CL = 0.25 L/hr 계산식은 오류). (출처: 12주차(보강) 31–33p)"
             },
             {
                     "guideline": "[2025 기말 33번 | 중복: 24기말-25, 23기말-34]",
@@ -577,7 +600,7 @@
                             "1, 2, 3"
                     ],
                     "answer": 3,
-                    "explanation": "주의(정답 충돌): 23·24기말 해설에서는 유도요법에 non-depleting agent(IL-2RA)도 포함되므로 선지 3을 오답 처리하여 4) 1, 2를 정답으로 보았으나, 25기말 족보에서는 7) 1, 2, 3으로 표기되어 있습니다. 특강 강의록 원문 확인을 권장합니다."
+                    "explanation": "주의(정답 충돌): 23·24기말 해설에서는 유도요법에 non-depleting agent(IL-2RA)도 포함되므로 선지 3을 오답 처리하여 4) 1, 2를 정답으로 보았으나, 25기말 족보에서는 7) 1, 2, 3으로 표기되어 있습니다. 특강 강의록 원문 확인을 권장합니다. (출처: 13주차(특강2) p.43–49)"
             },
             {
                     "guideline": "[2025 기말 34번 | 중복: 24기말-26, 23기말-35]",
@@ -588,7 +611,8 @@
                             "CYP3A4 genotype",
                             "CYP3A5 genotype"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: Tacrolimus는 주로 CYP3A5에 의해 대사되며 CYP3A5 유전형(expressor vs non-expressor)에 따른 혈중농도 차이가 커서 정밀 용량 설정에 가장 유용합니다. (출처: 13주차 특강2 p.58–59)"
             },
             {
                     "guideline": "[2025 기말 35번 | 중복: 24기말-27, 23기말-36]",
@@ -602,7 +626,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 4
+                    "answer": 4,
+                    "explanation": "해설: 1) 장내 흡수에 담즙(bile)이 필요한 것은 cyclosporine뿐이며 tacrolimus는 음식에 의해 생체이용률이 감소합니다(X). 2) 둘 다 단백결합률이 매우 높고(90–99%), 3) 간과 소장의 CYP3A4/5로 광범위하게 대사됩니다(O). (출처: 13주차(특강2) p.56–57)"
             },
             {
                     "guideline": "[2025 기말 36번 | 중복: 24기말-28, 23기말-37]",
@@ -613,14 +638,14 @@
                             "Trough"
                     ],
                     "answer": 2,
-                    "explanation": "정오 참고: 23~25년 원문 족보 모두 빈칸 자리에 정답인 trough가 그대로 노출된 오타가 있어 빈칸으로 복원하였습니다."
+                    "explanation": "정오 참고: 23~25년 원문 족보 모두 빈칸 자리에 정답인 trough가 그대로 노출된 오타가 있어 빈칸으로 복원하였습니다. (출처: 13주차 특강2 p.64)"
             },
             {
                     "guideline": "[2025 기말 37번 | 중복: 24기말-35 (주관식)]",
                     "type": "essay",
                     "text": "37. What information is needed to prepare when providing Therapeutic Drug Monitoring (TDM) services in a hospital?",
                     "options": [],
-                    "modelAnswer": "• 환자 기본 정보 (나이, 성별, 키, 체중) 및 기저질환<br>• TDM 약물의 적응증 및 임상 상태 (감염·증상 조절 여부, 배양/culture 결과)<br>• 신기능·간기능 및 관련 검사 수치 (SCr, albumin, AAG 등)<br>• 투약력 (투여량, 실제 투여 시간) 및 병용약물 (약물상호작용)<br>• 약물 혈중농도 및 채혈 시점 (정상상태 도달 여부, 치료범위 및 독성 여부) → 이를 종합해 용량·투여간격 조정 및 추적검사(F/U) 계획 제시"
+                    "modelAnswer": "• 환자 기본 정보 (나이, 성별, 키, 체중) 및 기저질환<br>• TDM 약물의 적응증 및 임상 상태 (감염·증상 조절 여부, 배양/culture 결과)<br>• 신기능·간기능 및 관련 검사 수치 (SCr, albumin, AAG 등)<br>• 투약력 (투여량, 실제 투여 시간) 및 병용약물 (약물상호작용)<br>• 약물 혈중농도 및 채혈 시점 (정상상태 도달 여부, 치료범위 및 독성 여부) → 이를 종합해 용량·투여간격 조정 및 추적검사(F/U) 계획 제시<br><span style='color:#6c757d; font-size:13px;'>(출처: 12주차 특강1 29–34p)</span>"
             },
             {
                     "guideline": "[2025 기말 38번 | 신규]",
@@ -631,7 +656,8 @@
                             "Amiodarone decreases digoxin clearance, resulting in increased digoxin plasma concentration",
                             "Amiodarone induces P-glycoprotein, leading to decreased digoxin concentration"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: Amiodarone은 P-gp를 억제하여 digoxin의 신장 및 비신장 청소율을 모두 감소시키므로(CL multiplier 0.5) digoxin 혈중농도가 상승합니다. (출처: 12주차(보강) 53–54p, 59p)"
             },
             {
                     "guideline": "[2025 기말 39번 | 신규 (2025 저널클럽)]",
@@ -642,7 +668,8 @@
                             "Because it is only effective when given at fixed doses.",
                             "Because voriconazole has a very wide therapeutic index."
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: Voriconazole은 치료지수가 좁고 비선형 약동학을 보여 과소노출(C<sub>min</sub> < 1 mg/L) 시 치료 실패, 과다노출(C<sub>min</sub> > 5.5 mg/L) 시 시각장애·간독성 등 독성이 증가하므로 용량 개별화가 중요합니다. (출처: 저널클럽 논문 Blanco-Dorado et al., Pharmacotherapy 2020)"
             },
             {
                     "guideline": "[2025 기말 40번 | 신규 (2025 저널클럽)]",
@@ -653,7 +680,8 @@
                             "*2/*3 → Normal metabolizer",
                             "*17/*17 → Intermediate metabolizer"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: CYP2C19 유전형-표현형 연결은 *1/*1 → Normal metabolizer(NM), *1/*17 → Rapid metabolizer(RM), *17/*17 → Ultra-rapid metabolizer(UM), *2/*3 → Poor metabolizer(PM)입니다. (출처: 저널클럽 논문 p.2, Table 2)"
             },
             {
                     "guideline": "[2025 기말 41번 | 신규 (2025 저널클럽)]",
@@ -664,7 +692,8 @@
                             "Caucasians",
                             "Africans"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: 효소 활성을 소실시키는 CYP2C19 *2 및 *3 대립유전자(loss-of-function)는 아시아인(Asians)에서 가장 높은 빈도로 관찰됩니다. (출처: 저널클럽 논문 p.2 서론)"
             },
             {
                     "guideline": "[2025 기말 42번 | 신규 (2025 저널클럽)]",
@@ -675,7 +704,8 @@
                             "Pediatric patients with superficial fungal infections.",
                             "Patients receiving other antifungals only."
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: 해당 연구는 침습성 진균 감염(invasive fungal infections)으로 voriconazole 치료 또는 예방요법을 받은 성인 환자를 대상으로 수행되었습니다. (출처: 저널클럽 논문 p.1 / 12주차 p.42)"
             },
             {
                     "guideline": "[2025 기말 43번 | 신규 (2025 저널클럽)]",
@@ -686,7 +716,8 @@
                             "Genetic polymorphisms of CYP3A4 only.",
                             "Co-administered drugs"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: 연구에서는 CYP2C19 유전형 외에도 병용약물(co-administered drugs, 예: CYP 억제제/유도제)과 환자 임상 요인이 voriconazole 혈중농도에 미치는 영향을 함께 평가했습니다."
             },
             {
                     "guideline": "[2025 기말 44번 | 신규 (2025 저널클럽)]",
@@ -697,7 +728,8 @@
                             "The study used an animal model.",
                             "The sample size might be small, and other factors could also influence voriconazole exposure."
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: 저자들은 표본 크기(sample size)의 한계와 유전형 외 다른 임상적·약물적 요인들이 voriconazole 노출 변이에 영향을 미칠 수 있음을 연구 제한점으로 언급했습니다. (출처: 저널클럽 논문 Discussion / 12주차 42p)"
             },
             {
                     "guideline": "[2025 기말 45번 | 신규 (2025 저널클럽)]",
@@ -708,7 +740,8 @@
                             "Early CYP2C19 genotyping combined with careful drug selection and TDM",
                             "High-dose voriconazole in all patients"
                     ],
-                    "answer": 2
+                    "answer": 2,
+                    "explanation": "해설: 저자들은 임상 결과 개선을 위해 조기 CYP2C19 유전형 검사와 신중한 병용약물 선택, 그리고 TDM을 결합한 접근법을 제안했습니다. (출처: 저널클럽 논문 Discussion)"
             },
             {
                     "guideline": "[25기말 미출제 1 | 중복: 24중-44, 23기말-7]",
@@ -722,7 +755,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: Aminoglycoside의 주요 부작용은 1) 이독성(ototoxicity), 2) 신독성(nephrotoxicity), 3) 신경근 차단(neuromuscular blockade)입니다. (출처: 9주차 p.11, 16p)"
             },
             {
                     "guideline": "[25기말 미출제 2 | 중복: 24중-45, 23기말-2]",
@@ -734,7 +768,7 @@
                             "4 mg/L"
                     ],
                     "answer": 1,
-                    "explanation": "풀이 및 정오: C<sub>ss,trough</sub> = C<sub>ss,peak</sub> × e<sup>-k(7hr)</sup> = 8 × 0.25 = 2 mg/L (24중-45 풀이 첫 줄의 e<sup>-kτ</sup>는 e<sup>-kt</sup>의 오타)."
+                    "explanation": "풀이 및 정오: C<sub>ss,trough</sub> = C<sub>ss,peak</sub> × e<sup>-k(7hr)</sup> = 8 × 0.25 = 2 mg/L (24중-45 풀이 첫 줄의 e<sup>-kτ</sup>는 e<sup>-kt</sup>의 오타). (출처: 9주차 24, 29, 34p)"
             },
             {
                     "guideline": "[25기말 미출제 3 | 중복: 24중-46, 23기말-5]",
@@ -745,7 +779,8 @@
                             "Her V<sub>d</sub> decreased, which increased clearance and decreased half-life",
                             "Her V<sub>d</sub> decreased, which increased elimination rate constant and decreased half-life"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: 입원 치료 후 SCr이 2.0에서 1.1 mg/dL로 감소하면서 신기능이 회복되어 gentamicin 청소율(CL)이 증가하고, 이에 따라 소실속도상수(k)가 증가하여 반감기(t<sub>1/2</sub> = 0.693/k)가 감소했습니다. (출처: 9주차 p.18–19)"
             },
             {
                     "guideline": "[25기말 미출제 4 | 중복: 24기말-12, 23기말-19, 22기말-12]",
@@ -757,7 +792,7 @@
                             "1500 mg"
                     ],
                     "answer": 1,
-                    "explanation": "풀이 및 정오: IV LD = (45 L × 20 mg/L) / (0.92 × 1) = 978.3 mg ≈ 1000 mg (23기말-19 해설의 900 mg은 염 계수 S = 0.92를 누락한 오류)."
+                    "explanation": "풀이 및 정오: IV LD = (45 L × 20 mg/L) / (0.92 × 1) = 978.3 mg ≈ 1000 mg (23기말-19 해설의 900 mg은 염 계수 S = 0.92를 누락한 오류). (출처: 11주차 9p, 23p)"
             },
             {
                     "guideline": "[25기말 미출제 5 | 중복: 24기말-19, 23기말-28]",
@@ -769,7 +804,7 @@
                             "5 L/hr"
                     ],
                     "answer": 1,
-                    "explanation": "풀이 및 정오: CL = (80 mg/hr × 0.8) / (20 mg/L) = 3.2 L/hr (24기말-19 해설의 3.2 mg/hour는 단위 오류)."
+                    "explanation": "풀이 및 정오: CL = (80 mg/hr × 0.8) / (20 mg/L) = 3.2 L/hr (24기말-19 해설의 3.2 mg/hour는 단위 오류). (출처: 12주차(보강) 12p, 31p)"
             },
             {
                     "guideline": "[25기말 미출제 6 | 중복: 24기말-22, 23기말-30]",
@@ -783,7 +818,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 6
+                    "answer": 6,
+                    "explanation": "해설: 중환자실의 기계환기(혈역학·장기관류 변화), 신대체요법(RRT, 체외 직접 제거), ECMO(회로 흡착 및 V<sub>d</sub> 증가) 모두 약물 약동학을 변화시킵니다. (출처: 12주차 특강1 20p)"
             },
             {
                     "guideline": "[25기말 미출제 7 | 중복: 24기말-23, 23기말-31 (2025 수업 범위 제외)]",
@@ -794,7 +830,8 @@
                             "For patients with community acquired pneumonia, monotherapy with aerosolized tobramycin is recommended for patients with <i>Klebsiella pneumoniae</i>.",
                             "In patients with hospital-acquired pneumonia with <i>Acinetobacter baumannii</i>, aerosolized colistin is recommended as an adjunct to systemic polymyxins."
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: 2016 IDSA/ATS HAP/VAP 가이드라인은 polymyxin에만 감수성인 <i>Acinetobacter</i> 병원내폐렴(HAP)에서 전신 polymyxin에 흡입 colistin 병용을 제안합니다. (출처: Kalil AC et al., Clin Infect Dis 2016)"
             },
             {
                     "guideline": "[25기말 미출제 8 | 중복: 24기말-24, 23기말-32]",
@@ -805,7 +842,8 @@
                             "A single underlying disorder for medication targeting",
                             "Consistent drug penetration across various tissues"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: 중환자는 수액 과부하·모세혈관 누출(V<sub>d</sub> 증가), 저알부민혈증(유리형 분율 증가), 장기부전 또는 과여과(ARC) 등 급성 병태생리적 변화가 심해 용량 최적화가 복잡합니다. (출처: 12주차 특강1 p.20–21)"
             },
             {
                     "guideline": "[25기말 미출제 9 | 24중-47 단독 (주관식)]",
@@ -830,7 +868,8 @@
                             "Serum concentrations of escitalopram were increased in CYP2C19 poor metabolizers and decreased in CYP2C19 ultrarapid metabolizers, as compared to normal metabolizers.",
                             "The CYP2C19 genotype had a significant impact on escitalopram exposure."
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: CYP2C19 PM(null/null)은 농도가 상승해 이상반응으로, UM(*17/*17)은 농도가 저하되어 약효 부족으로 인해 NM(*1/*1) 대비 치료 실패(항우울제 변경) 빈도가 유의하게 높았습니다. (출처: Jukić MM et al., Am J Psychiatry 2018)"
             },
             {
                     "guideline": "[25기말 미출제 12 | 24기말-31 단독 (2025 시험 범위 제외)]",
@@ -853,7 +892,8 @@
                             "Concurrent use of a CYP2C19 strong inhibitor (i.e., drug-drug interaction)",
                             "All of the above"
                     ],
-                    "answer": 3
+                    "answer": 3,
+                    "explanation": "해설: 기저 혈소판 반응성 항진, 기능소실 유전형(CYP2C19*2/*2), 강한 CYP2C19 억제제(omeprazole 등) 병용 모두 clopidogrel 비반응성(활성 대사체 생성 저하)의 원인입니다."
             },
             {
                     "guideline": "[25기말 미출제 14 | 24기말-33 단독 (2025 시험 범위 제외)]",
@@ -864,7 +904,8 @@
                             "CYP2C19*1/*3",
                             "CYP2C19*2/*3"
                     ],
-                    "answer": 0
+                    "answer": 0,
+                    "explanation": "해설: CYP2C19*17은 기능 증가 대립유전자로 *17/*17(UM)은 clopidogrel의 활성 대사체 전환이 활발하여 치료 실패 위험이 가장 낮습니다."
             },
             {
                     "guideline": "[25기말 미출제 15 | 24기말-34 단독]",
@@ -873,7 +914,8 @@
                             "True",
                             "False"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: Digoxin은 심근 조직 농도, 임상 증상, 심전도(ECG) 변화, 전해질 상태(특히 저칼륨혈증 시 독성 증가) 등을 함께 평가해야 하므로 혈중농도 단독으로는 약효와 독성을 충분히 예측할 수 없습니다."
             },
             {
                     "guideline": "[25기말 미출제 16 | 23기말-20 단독 (22기말-13 중복 / 2025 수업 범위 제외)]",
@@ -887,7 +929,8 @@
                             "1, 3",
                             "1, 2, 3"
                     ],
-                    "answer": 5
+                    "answer": 5,
+                    "explanation": "해설: 1) CR/SR 제형 q12h 투여는 IR q6h와 생물학적으로 동등합니다(O). 2) 자가유도(autoinduction)로 청소율이 증가하면 반감기는 오히려 단축됩니다(X). 3) 투여 후 2–4주간 자가유도로 인해 복약순응도가 좋아도 혈중농도가 감소할 수 있습니다(O)."
             },
             {
                     "guideline": "[25기말 미출제 17 | 23기말-21 단독 (2025 수업 범위 제외)]",
@@ -899,7 +942,7 @@
                             "Due to the addition of valproic acid, a CYP3A4 inducer, the metabolism of carbamazepine is increased."
                     ],
                     "answer": 0,
-                    "explanation": "참고: 시험 선지 구조상 1번이 정답이나, 실제 임상약동학에서 VPA 병용 시 CBZ 독성의 주 기전은 epoxide hydrolase 억제에 의한 활성 대사체 축적 및 단백결합 치환입니다."
+                    "explanation": "참고: 시험 선지 구조상 1번이 정답이나, 실제 임상약동학에서 VPA 병용 시 CBZ 독성의 주 기전은 epoxide hydrolase 억제에 의한 활성 대사체 축적 및 단백결합 치환입니다. (출처: 10주차 39p)"
             },
             {
                     "guideline": "[25기말 미출제 18 | 23기말-39 단독]",
@@ -910,7 +953,8 @@
                             "Strengths of the study",
                             "Application to patient care"
                     ],
-                    "answer": 1
+                    "answer": 1,
+                    "explanation": "해설: 논문 구조상 Study objective는 Introduction, Study design은 Methods, Strengths와 Application to patient care는 Discussion에 포함됩니다."
             },
             {
                     "guideline": "[25기말 미출제 19 | 23기말-40 단독 (2025 기말 39~45번 저널클럽 문항군으로 세분화됨)]",
@@ -925,7 +969,7 @@
                             "1, 2, 3"
                     ],
                     "answer": 6,
-                    "explanation": "참고: 2023 기말 원문 파일에는 4)~7) 조합 선지와 정답 표기가 누락되어 있었으나, 1~3번 진술이 모두 참이므로 조합 선지를 복원하고 7) 1, 2, 3을 정답으로 수록하였습니다."
+                    "explanation": "참고: 2023 기말 원문 파일에는 4)~7) 조합 선지와 정답 표기가 누락되어 있었으나, 1~3번 진술이 모두 참이므로 조합 선지를 복원하고 7) 1, 2, 3을 정답으로 수록하였습니다. (출처: 저널클럽 논문 p.2)"
             }
     ];
 
