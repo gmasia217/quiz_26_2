@@ -168,6 +168,767 @@
 </div>
 
 <script>
+    // 0. 2025-2023 기말 임상약동학 (총 64문항: 2025 기말 45문항 + 미출제 기출 19문항)
+    const final2025to2023QuizData = [
+            {
+                    "guideline": "[2025 기말 1번 | 중복: 24중-40, 23기말-3]",
+                    "text": "1. Which of the following statements is TRUE regarding aminoglycoside pharmacokinetics?",
+                    "options": [
+                            "Aminoglycosides have limited tissue distribution",
+                            "Aminoglycosides are well absorbed orally",
+                            "Aminoglycosides have extensive tissue distribution",
+                            "Aminoglycosides are primarily eliminated by hepatic metabolism"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 2번 | 중복: 24중-41, 23기말-1, 22기말-42]",
+                    "text": "2. Design the extended-interval dosing regimen of gentamicin for a 52-year-old, 70-kg woman with a serum creatinine (SCr) of 1.2 mg/dL.",
+                    "options": [
+                            "200 mg once daily",
+                            "300 mg once daily",
+                            "400 mg once daily",
+                            "500 mg once daily"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 3번 | 중복: 24중-42, 23기말-4, 22기말-39]",
+                    "text": "3. Which of the following is a pharmacodynamic advantage of once-daily aminoglycoside dosing?",
+                    "options": [
+                            "Increased adaptive resistance of bacteria",
+                            "Decreased peak concentration",
+                            "Increased concentration-dependent bacterial killing",
+                            "Decreased post-antibiotic effect"
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[2025 기말 4번 | 중복: 24중-43, 23기말-6 (선지 변형)]",
+                    "text": "4. What is the recommended timing for drawing the peak serum level of gentamicin in relation to the infusion process?",
+                    "options": [
+                            "Immediately at the end of infusion",
+                            "30–60 minutes after the end of infusion",
+                            "2–3 hours after the infusion",
+                            "2–3 hours after the infusion (원문 선지 중복 오타)",
+                            "Just before the next dose"
+                    ],
+                    "answer": 1,
+                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 이전 기출(60 min after start) 정답 번호가 잘못 남은 오류이며, 주입 종료 후 30~60분 뒤 채혈이 맞습니다."
+            },
+            {
+                    "guideline": "[2025 기말 5번 | 신규 (24중-44, 23기말-7 변형)]",
+                    "text": "5. Which of the following is a major dose-limiting toxicity associated with aminoglycosides?",
+                    "options": [
+                            "Myelosuppression",
+                            "Nephrotoxicity",
+                            "Hepatotoxicity",
+                            "QT prolongation"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[2025 기말 6번 | 신규]",
+                    "text": "6. Aminoglycosides are commonly used in combination with β-lactam antibiotics for which of the following infections due to a synergistic effect?",
+                    "options": [
+                            "Skin and soft tissue infection",
+                            "Enterococcal endocarditis",
+                            "Community-acquired pneumonia",
+                            "Urinary tract infection caused by <i>E. coli</i>"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[2025 기말 7번 | 신규]",
+                    "text": "7. A 65-year-old man receiving gentamicin has significant ascites and peripheral edema. How will this most likely affect the volume of distribution (V<sub>d</sub>) of gentamicin?",
+                    "options": [
+                            "V<sub>d</sub> will decrease due to protein binding",
+                            "V<sub>d</sub> will remain unchanged",
+                            "V<sub>d</sub> will decrease due to impaired renal clearance",
+                            "V<sub>d</sub> will increase due to expansion of extracellular fluid"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 8번 | 신규]",
+                    "text": "8. A patient receiving gentamicin has a trough concentration of 4.2 mg/L (therapeutic target < 1 mg/L). What is the most appropriate pharmacokinetic adjustment?",
+                    "options": [
+                            "Extend the dosing interval",
+                            "Shorten the dosing interval",
+                            "Add a β-lactam antibiotic",
+                            "Increase the dose"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 9번 | 중복: 24기말-1, 23기말-8, 22기말-1]",
+                    "text": "9. Which of the following is (are) the risk factor(s) for vancomycin-associated nephrotoxicity?<br><br>1. History of AKI<br>2. Larger area under the curves<br>3. Concurrent use with gentamicin",
+                    "options": [
+                            "History of AKI",
+                            "Larger area under the curves",
+                            "Concurrent use with gentamicin",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[2025 기말 10번 | 중복: 24기말-2, 23기말-9, 22기말-2]",
+                    "text": "10. When should routine monitoring of vancomycin trough concentration be recommended?<br><br>1. Burn patients<br>2. Patients with septic shock<br>3. Patients with renal dysfunction",
+                    "options": [
+                            "Burn patients",
+                            "Patients with septic shock",
+                            "Patients with renal dysfunction",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[2025 기말 11번 | 중복: 24기말-3, 23기말-10, 22기말-3]",
+                    "text": "11. Which of the following statement(s) is (are) true regarding sampling times of vancomycin?<br><br>1. Trough levels should be obtained within 60 minutes of the next dose<br>2. Peak levels should be drawn 1 hour after the completion of infusion<br>3. Maximum infusion time should be 60 minutes per 1 gram of vancomycin administered",
+                    "options": [
+                            "Trough levels should be obtained within 60 minutes of the next dose",
+                            "Peak levels should be drawn 1 hour after the completion of infusion",
+                            "Maximum infusion time should be 60 minutes per 1 gram of vancomycin administered",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 1,
+                    "explanation": "정오 참고: 선지 1은 30분 이내(within 30 min), 선지 3은 Minimum 60분 이상이므로 오답입니다. 일부 24기말 족보의 5번 표기는 오류입니다."
+            },
+            {
+                    "guideline": "[2025 기말 12번 | 중복: 24기말-4, 23기말-11, 22기말-4]",
+                    "text": "12. Which of the following statement(s) is (are) true regarding vancomycin penetration into tissues?<br><br>1. Penetration of vancomycin into tissues can be affected by inflammation and disease state<br>2. Penetration into skin tissue is significantly higher for patients with diabetes compared with nondiabetic patients<br>3. ELF penetration in critically injured patients is highly variable, with an overall blood:ELF penetration ratio of 1:6",
+                    "options": [
+                            "Penetration of vancomycin into tissues can be affected by inflammation and disease state",
+                            "Penetration into skin tissue is significantly higher for patients with diabetes compared with nondiabetic patients",
+                            "ELF penetration in critically injured patients is highly variable, with an overall blood:ELF penetration ratio of 1:6",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 13번 | 중복: 24기말-5, 23기말-12, 22기말-5]",
+                    "text": "13. Based on ASHP/IDSA/PIDS/SIDP guidelines regarding TDM of vancomycin for serious MRSA infections in 2020, an individualized target of the AUC/MIC<sub>BMD</sub> ratio of _______ should be advocated in patients with suspected or definitive serious MRSA infections.",
+                    "options": [
+                            "< 400 (assuming a vancomycin MIC<sub>BMD</sub> of 1 mg/L)",
+                            "< 400 (assuming a vancomycin MIC<sub>BMD</sub> of 2 mg/L)",
+                            "400–600 (assuming a vancomycin MIC<sub>BMD</sub> of 1 mg/L)",
+                            "400–600 (assuming a vancomycin MIC<sub>BMD</sub> of 2 mg/L)",
+                            "> 600 (assuming a vancomycin MIC<sub>BMD</sub> of 1 mg/L)",
+                            "> 600 (assuming a vancomycin MIC<sub>BMD</sub> of 2 mg/L)"
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[2025 기말 14번 | 중복: 24기말-6, 23기말-13, 22기말-6]",
+                    "text": "14. Based on ASHP/IDSA/PIDS/SIDP guidelines regarding TDM of vancomycin for serious MRSA infections in 2020, doses of ______ administered every 8 to 12 hours as an intermittent infusion are recommended for most patients with normal renal function.",
+                    "options": [
+                            "< 15 mg/kg (based on ideal body weight)",
+                            "< 15 mg/kg (based on actual body weight)",
+                            "15 to 20 mg/kg (based on ideal body weight)",
+                            "15 to 20 mg/kg (based on actual body weight)",
+                            "> 20 mg/kg (based on ideal body weight)",
+                            "> 20 mg/kg (based on actual body weight)"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 15번 | 중복: 24기말-7, 23기말-14]",
+                    "text": "15. Phenytoin displays saturable Michaelis-Menten kinetics. If the dose is increased, the serum concentration is predicted to be _______ than expected in linear kinetics.",
+                    "options": [
+                            "Proportionally higher",
+                            "Disproportionally higher",
+                            "Proportionally lower",
+                            "Disproportionally lower"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[2025 기말 16번 | 중복: 24기말-8, 23기말-15, 22기말-7·10]",
+                    "text": "16. Which statement(s) is/are true regarding pharmacokinetics of phenytoin?<br><br>1. Phenytoin is highly protein bound with 90% of total phenytoin being bound in individuals with normal protein status.<br>2. Phenytoin is metabolized in the liver by CYP450 enzymes and displays Michaelis-Menten pharmacokinetics.<br>3. Monitoring of free phenytoin levels better reflect the true therapeutic levels in patients with hypoalbuminemia.",
+                    "options": [
+                            "Phenytoin is highly protein bound with 90% of total phenytoin being bound in individuals with normal protein status.",
+                            "Phenytoin is metabolized in the liver by CYP450 enzymes and displays Michaelis-Menten pharmacokinetics.",
+                            "Monitoring of free phenytoin levels better reflect the true therapeutic levels in patients with hypoalbuminemia.",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6,
+                    "explanation": "정오 참고: 2022 족보에는 4) 1, 2로 표기된 기록이 있으나, 저알부민혈증에서 free 농도 모니터링이 타당하므로 23~25 기출 해설 기준 7번이 정답입니다."
+            },
+            {
+                    "guideline": "[2025 기말 17번 | 중복: 24기말-9, 23기말-16, 22기말-8]",
+                    "text": "17. AB is a 55-year-old male who is started on phenytoin. His current steady-state phenytoin concentration is 6 mg/L at a dose of 200 mg/day orally. If the K<sub>m</sub> is calculated to be 5 mg/L, what will happen to his plasma concentration if dose is doubled to 400 mg/day orally?",
+                    "options": [
+                            "Concentration will be the same because phenytoin is an auto-inducer",
+                            "Concentration will be double because phenytoin clearance is linear above the K<sub>m</sub>",
+                            "Concentration will decrease by only 50% because phenytoin clearance is nonlinear above the K<sub>m</sub>",
+                            "Concentration will be more than double because phenytoin clearance is nonlinear above the K<sub>m</sub>"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 18번 | 중복: 24기말-10, 23기말-17]",
+                    "text": "18. A 60-year-old man has been taking phenytoin 400 mg daily for complex partial seizures. The seizures have been well controlled, and he has complained of no adverse reactions. The phenytoin was restarted at his regular maintenance dose. Three days later his SCr is 2.5 mg/dL, he is very drowsy and complains of dizziness and diplopia. What is the best intervention related to his phenytoin?",
+                    "options": [
+                            "Check a total phenytoin level and adjust the dose accordingly",
+                            "Check a total and unbound phenytoin level and adjust the dose accordingly",
+                            "Reduce the phenytoin dose by 25% due to reduced metabolism of phenytoin",
+                            "Increase the phenytoin dose by 25% due to increased seizure activity"
+                    ],
+                    "answer": 1,
+                    "explanation": "정오 참고: 25기말 원문 족보의 3번 표기는 오타이며, 신기능 저하에 따른 단백결합 감소이므로 total 및 unbound 농도 확인(2번)이 정답입니다."
+            },
+            {
+                    "guideline": "[2025 기말 19번 | 중복: 24기말-11, 23기말-18, 22기말-9]",
+                    "text": "19. A total phenytoin level in the therapeutic range of _______ corresponding to a pharmacologically active free phenytoin level of __________.",
+                    "options": [
+                            "5 to 10 mg/L, 1 to 2 mg/L",
+                            "10 to 20 mg/L, 1 to 2 mg/L",
+                            "10 to 20 mg/L, 2 to 3 mg/L",
+                            "20 to 30 mg/L, 2 to 3 mg/L"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[2025 기말 20번 | 신규 (24기말-12, 23기말-19 변형)]",
+                    "text": "20. Which equation is most appropriate for calculating an IV phenytoin loading dose?",
+                    "options": [
+                            "LD = C<sub>ss</sub> × CL",
+                            "LD = (Target concentration × V<sub>d</sub>) / F",
+                            "LD = Dose × bioavailability",
+                            "LD = C<sub>ss</sub> × t<sub>1/2</sub>"
+                    ],
+                    "answer": 1,
+                    "explanation": "참고: 엄밀한 IV phenytoin sodium 계산식에는 염 계수 S = 0.92가 분모에 포함되나, 4개 선지 중 2번이 유일한 부하용량 공식입니다."
+            },
+            {
+                    "guideline": "[2025 기말 21번 | 신규]",
+                    "text": "21. Which statement regarding phenytoin sodium and fosphenytoin is CORRECT?",
+                    "options": [
+                            "Phenytoin sodium cannot be given intravenously",
+                            "Fosphenytoin has lower bioavailability than phenytoin sodium",
+                            "Fosphenytoin is not converted to phenytoin in vivo",
+                            "Fosphenytoin doses are typically expressed as phenytoin equivalents (PE)."
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 22번 | 신규]",
+                    "text": "22. A 68-year-old man with liver cirrhosis has a serum albumin of 2.1 g/dL. His total phenytoin concentration is 12 mg/L, but he shows signs of nystagmus and ataxia. Which is the best explanation?",
+                    "options": [
+                            "The free phenytoin fraction is increased due to hypoalbuminemia",
+                            "The total phenytoin level is falsely low due to assay error",
+                            "Phenytoin clearance is increased",
+                            "The patient has phenytoin resistance"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 23번 | 중복: 24기말-13, 23기말-22, 22기말-15]",
+                    "text": "23. Which of the following statement(s) regarding digoxin pharmacokinetics is/are true?",
+                    "options": [
+                            "Digoxin has a small volume of distribution and is extensively bound to various tissues, most notably in skeletal and cardiac muscles.",
+                            "Loading doses of digoxin should be calculated based on actual body weight because it does distribute appreciably to body fat.",
+                            "There is a long \"distribution phase\" after administration of oral or IV digoxin, resulting in a lag time before maximum pharmacologic response is observed.",
+                            "Transiently elevated serum digoxin concentrations during the distribution phase are associated with increased therapeutic or adverse effects.",
+                            "All of the above statements are true."
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[2025 기말 24번 | 중복: 24기말-14, 23기말-23, 22기말-16]",
+                    "text": "24. Which of the following medication(s) cause(s) decrease in renal and nonrenal clearance of digoxin?<br><br>1. Amiodarone<br>2. Levothyroxine<br>3. Verapamil",
+                    "options": [
+                            "Amiodarone",
+                            "Levothyroxine",
+                            "Verapamil",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 5
+            },
+            {
+                    "guideline": "[2025 기말 25번 | 중복: 24기말-15, 23기말-24, 22기말 동일]",
+                    "text": "25. A patient was taking digoxin 0.25 mg elixir (bioavailability 0.8) each day. Now he can take nothing by mouth and must be converted to daily IV doses of digoxin. Calculate an equivalent intravenous digoxin dose for this patient.",
+                    "options": [
+                            "Approximately 0.1 mg",
+                            "Approximately 0.2 mg",
+                            "Approximately 0.3 mg",
+                            "Approximately 0.4 mg"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이 및 정오: 0.25 mg × 0.8 = IV dose × 1 → 0.2 mg (23기말 족보의 0.2 g 표기는 단위 오타)."
+            },
+            {
+                    "guideline": "[2025 기말 26번 | 중복: 24기말-17, 23기말-26]",
+                    "text": "26. A 56-year-old man presents to the ED with SOB and peripheral edema of his lower extremities. He has CKD and is diagnosed as having heart failure, beginning digoxin. Calculate a maintenance dose of digoxin tablet to achieve a steady-state digoxin concentration of 0.8 mcg/L. Assume that the patient's clearance = 90 L/day.",
+                    "options": [
+                            "72 mcg",
+                            "103 mcg",
+                            "144 mcg",
+                            "206 mcg"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이: MD = (90 L/day × 0.8 mcg/L × 1 day) / (1 × 0.7) ≈ 102.9 mcg"
+            },
+            {
+                    "guideline": "[2025 기말 27번 | 중복: 24기말-16, 23기말-25]",
+                    "text": "27. Which of the following statement(s) is/are true regarding factors affecting theophylline clearance?<br><br>1. Cimetidine decreases the clearance of theophylline<br>2. Phenytoin increases the clearance of theophylline<br>3. Erythromycin decreases the clearance of theophylline",
+                    "options": [
+                            "Cimetidine decreases the clearance of theophylline",
+                            "Phenytoin increases the clearance of theophylline",
+                            "Erythromycin decreases the clearance of theophylline",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[2025 기말 28번 | 중복: 24기말-18, 23기말-27]",
+                    "text": "28. JR has been admitted to the ED with acute asthma symptoms. He shall be started on a continuous infusion of aminophylline with a target theophylline concentration of 10 mg/L. To achieve the target concentration more rapidly, an additional loading dose shall be administered. The clearance and volume of distribution of theophylline are 2.7 L/hour and 40 L, respectively. What aminophylline loading dose should be given?",
+                    "options": [
+                            "200 mg",
+                            "300 mg",
+                            "400 mg",
+                            "500 mg",
+                            "600 mg"
+                    ],
+                    "answer": 3,
+                    "explanation": "풀이: LD = (40 L × 10 mg/L) / (0.8 × 1) = 500 mg"
+            },
+            {
+                    "guideline": "[2025 기말 29번 | 신규]",
+                    "text": "29. A patient with severe liver cirrhosis is receiving theophylline. Compared with a patient with normal liver function, what change is most likely?",
+                    "options": [
+                            "Increased clearance",
+                            "Decreased volume of distribution",
+                            "Decreased clearance and increased risk of toxicity",
+                            "Increased renal elimination"
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[2025 기말 30번 | 중복: 24기말-20, 23기말-29]",
+                    "text": "30. Which of the following statement(s) regarding PK of theophylline with smoking is/are true?<br><br>1. Theophylline's clearance is increased in smokers compared with nonsmokers.<br>2. Theophylline's half-life is decreased in smokers compared with nonsmokers.<br>3. PK changes with smokers is because it is highly metabolized by CYP1A2.",
+                    "options": [
+                            "Theophylline's clearance is increased in smokers compared with nonsmokers.",
+                            "Theophylline's half-life is decreased in smokers compared with nonsmokers.",
+                            "PK changes with smokers is because it is highly metabolized by CYP1A2.",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[2025 기말 31번 | 중복: 24기말-29, 23기말-38, 22기말-28]",
+                    "text": "31. AB is a 50-year-old, 75 kg man who received renal transplantation 3 days ago. His maintenance immunosuppressive therapy included cyclosporine 350 mg BID, prednisone 5 mg/day, and azathioprine 75 mg/day. Today, his SCr has increased to double from baseline and cyclosporine trough level measured by HPLC comes back as 550 mcg/L. Which of the following statement(s) is (are) true?",
+                    "options": [
+                            "AB needs dose adjustment for cyclosporine due to the acute rejection.",
+                            "AB needs dose adjustment for cyclosporine due to the possible renal toxicity.",
+                            "AB needs dose adjustment for prednisone due to the possible drug interactions with cyclosporine.",
+                            "AB needs dose adjustment for azathioprine due to the possible drug interactions with cyclosporine."
+                    ],
+                    "answer": 1,
+                    "explanation": "정오 참고: 23·24기말 원문에는 농도가 550 mg/L로 1,000배 잘못 표기되어 있으나 25기말에서 550 mcg/L로 정상화되었습니다."
+            },
+            {
+                    "guideline": "[2025 기말 32번 | 중복: 24기말-21, 23기말-33]",
+                    "text": "32. ST is a 75 kg, 20-year-old man who has been stabilized on 28 mg/hour theophylline for asthma. His plasma theophylline level is now 14 mg/L. ST is ready to be discharged on an oral theophylline regimen to be given every 8 hours. Suggest an oral dosage regimen that will produce a C<sub>ss</sub> average of approximately 12.5 mcg/mL using a theophylline SR dosed every 8 hours. (*Assume that the patient's clearance = 2 L/hr.)",
+                    "options": [
+                            "100 mg every 8 hours",
+                            "200 mg every 8 hours",
+                            "300 mg every 8 hours",
+                            "400 mg every 8 hours",
+                            "500 mg every 8 hours"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이 및 정오: MD = 2 L/hr × 12.5 mg/L × 8 hr = 200 mg q8h (24기말 해설의 CL = 0.25 L/hr 계산식은 오류)."
+            },
+            {
+                    "guideline": "[2025 기말 33번 | 중복: 24기말-25, 23기말-34]",
+                    "text": "33. Which of the following(s) is (are) true regarding induction immunosuppression strategies?<br><br>1. They are used in patients at high risk of rejection.<br>2. They are used to delay the initiation of nephrotoxic medications.<br>3. They refer to use of lymphocyte-depleting agents.",
+                    "options": [
+                            "They are used in patients at high risk of rejection.",
+                            "They are used to delay the initiation of nephrotoxic medications.",
+                            "They refer to use of lymphocyte-depleting agents.",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 3,
+                    "explanation": "주의(정답 충돌): 23·24기말 해설에서는 유도요법에 non-depleting agent(IL-2RA)도 포함되므로 선지 3을 오답 처리하여 4) 1, 2를 정답으로 보았으나, 25기말 족보에서는 7) 1, 2, 3으로 표기되어 있습니다. 특강 강의록 원문 확인을 권장합니다."
+            },
+            {
+                    "guideline": "[2025 기말 34번 | 중복: 24기말-26, 23기말-35]",
+                    "text": "34. Which pharmacogenomic assessment would be most useful to provide more precise tacrolimus dosing?",
+                    "options": [
+                            "TPMT activity",
+                            "CYP2C19 genotype",
+                            "CYP3A4 genotype",
+                            "CYP3A5 genotype"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 35번 | 중복: 24기말-27, 23기말-36]",
+                    "text": "35. Which of the following statement(s) is (are) true regarding PK of calcineurin inhibitors?<br><br>1. Both cyclosporine and tacrolimus depend on bile for intestinal absorption<br>2. Both cyclosporine and tacrolimus are highly protein bound<br>3. Both cyclosporine and tacrolimus are extensively metabolized by the CYP3A4 in both the gut and the liver",
+                    "options": [
+                            "Both cyclosporine and tacrolimus depend on bile for intestinal absorption",
+                            "Both cyclosporine and tacrolimus are highly protein bound",
+                            "Both cyclosporine and tacrolimus are extensively metabolized by the CYP3A4 in both the gut and the liver",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 4
+            },
+            {
+                    "guideline": "[2025 기말 36번 | 중복: 24기말-28, 23기말-37]",
+                    "text": "36. Calcineurin inhibitor _______ blood concentrations should be measured routinely to optimize therapy.",
+                    "options": [
+                            "Peak",
+                            "Random",
+                            "Trough"
+                    ],
+                    "answer": 2,
+                    "explanation": "정오 참고: 23~25년 원문 족보 모두 빈칸 자리에 정답인 trough가 그대로 노출된 오타가 있어 빈칸으로 복원하였습니다."
+            },
+            {
+                    "guideline": "[2025 기말 37번 | 중복: 24기말-35 (주관식)]",
+                    "type": "essay",
+                    "text": "37. What information is needed to prepare when providing Therapeutic Drug Monitoring (TDM) services in a hospital?",
+                    "options": [],
+                    "modelAnswer": "• 환자 기본 정보 (나이, 성별, 키, 체중) 및 기저질환<br>• TDM 약물의 적응증 및 임상 상태 (감염·증상 조절 여부, 배양/culture 결과)<br>• 신기능·간기능 및 관련 검사 수치 (SCr, albumin, AAG 등)<br>• 투약력 (투여량, 실제 투여 시간) 및 병용약물 (약물상호작용)<br>• 약물 혈중농도 및 채혈 시점 (정상상태 도달 여부, 치료범위 및 독성 여부) → 이를 종합해 용량·투여간격 조정 및 추적검사(F/U) 계획 제시"
+            },
+            {
+                    "guideline": "[2025 기말 38번 | 신규]",
+                    "text": "38. A patient stabilized on digoxin is newly started on amiodarone. Which of the following statements regarding this drug-drug interaction is CORRECT?",
+                    "options": [
+                            "The interaction is independent of the amiodarone dose",
+                            "The interaction is more significant when digoxin is administered intravenously than orally",
+                            "Amiodarone decreases digoxin clearance, resulting in increased digoxin plasma concentration",
+                            "Amiodarone induces P-glycoprotein, leading to decreased digoxin concentration"
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[2025 기말 39번 | 신규 (2025 저널클럽)]",
+                    "text": "39. (Based on the journal club article we discussed in class) According to the article, why is individualization of voriconazole dosing important in invasive fungal infections?",
+                    "options": [
+                            "Because underexposure may lead to therapeutic failure and overexposure may increase toxicity.",
+                            "Because fungal infections are always resistant.",
+                            "Because it is only effective when given at fixed doses.",
+                            "Because voriconazole has a very wide therapeutic index."
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 40번 | 신규 (2025 저널클럽)]",
+                    "text": "40. (Based on the journal club article) Which genotype-phenotype pairing is CORRECT regarding CYP2C19 and voriconazole metabolism?",
+                    "options": [
+                            "*1/*1 → Ultra-rapid metabolizer",
+                            "*1/*17 → Rapid metabolizer",
+                            "*2/*3 → Normal metabolizer",
+                            "*17/*17 → Intermediate metabolizer"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[2025 기말 41번 | 신규 (2025 저널클럽)]",
+                    "text": "41. (Based on the journal club article) The CYP2C19 *2 and *3 alleles, which reduce enzyme activity, are most frequently observed in which population?",
+                    "options": [
+                            "Asians",
+                            "Hispanics",
+                            "Caucasians",
+                            "Africans"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 42번 | 신규 (2025 저널클럽)]",
+                    "text": "42. (Based on the journal club article) Which patient population was studied in this research?",
+                    "options": [
+                            "Adult patients with invasive fungal infections receiving voriconazole treatment.",
+                            "Healthy volunteers given single-dose voriconazole.",
+                            "Pediatric patients with superficial fungal infections.",
+                            "Patients receiving other antifungals only."
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[2025 기말 43번 | 신규 (2025 저널클럽)]",
+                    "text": "43. (Based on the journal club article) In addition to genotyping for CYP2C19, what other factor did the study assess to understand voriconazole exposure differences?",
+                    "options": [
+                            "Physical exercise.",
+                            "Patient diet",
+                            "Genetic polymorphisms of CYP3A4 only.",
+                            "Co-administered drugs"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 44번 | 신규 (2025 저널클럽)]",
+                    "text": "44. (Based on the journal club article) Which limitation is likely acknowledged by the authors based on typical genotype-exposure studies?",
+                    "options": [
+                            "The study only included pediatric patients.",
+                            "They measured only free (unbound) voriconazole levels.",
+                            "The study used an animal model.",
+                            "The sample size might be small, and other factors could also influence voriconazole exposure."
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[2025 기말 45번 | 신규 (2025 저널클럽)]",
+                    "text": "45. (Based on the journal club article) Which approach did the authors suggest may improve clinical outcomes in patients receiving voriconazole?",
+                    "options": [
+                            "Discontinuation of voriconazole",
+                            "TDM alone without genotyping",
+                            "Early CYP2C19 genotyping combined with careful drug selection and TDM",
+                            "High-dose voriconazole in all patients"
+                    ],
+                    "answer": 2
+            },
+            {
+                    "guideline": "[25기말 미출제 1 | 중복: 24중-44, 23기말-7]",
+                    "text": "46. What are the adverse effects of aminoglycosides?<br><br>1. Ototoxicity<br>2. Nephrotoxicity<br>3. Neuromuscular blockade",
+                    "options": [
+                            "Ototoxicity",
+                            "Nephrotoxicity",
+                            "Neuromuscular blockade",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[25기말 미출제 2 | 중복: 24중-45, 23기말-2]",
+                    "text": "47. A 65-year-old, 60 kg, non-obese woman with a SCr of 1 mg/dL was given 120 mg of gentamicin over 30 minutes every 8 hours. Her peak plasma concentration at steady state is 8 mg/L. Predict her trough plasma concentration at steady state.<br>(FYI: e<sup>-k(6hr)</sup> = 0.3, &nbsp;e<sup>-k(7hr)</sup> = 0.25, &nbsp;e<sup>-k(8hr)</sup> = 0.1)",
+                    "options": [
+                            "1 mg/L",
+                            "2 mg/L",
+                            "3 mg/L",
+                            "4 mg/L"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이 및 정오: C<sub>ss,trough</sub> = C<sub>ss,peak</sub> × e<sup>-k(7hr)</sup> = 8 × 0.25 = 2 mg/L (24중-45 풀이 첫 줄의 e<sup>-kτ</sup>는 e<sup>-kt</sup>의 오타)."
+            },
+            {
+                    "guideline": "[25기말 미출제 3 | 중복: 24중-46, 23기말-5]",
+                    "text": "48. AB is a 74-year-old woman started on gentamicin 100 mg IV every 24 hours. On admission, her SCr was 2.0 mg/dL. She also has a heart failure and is fluid overloaded due to her diminished renal function and nonadherence with her enalapril and diuretics. A few days into her hospitalization, her SCr is down to 1.1 mg/dL and she has been restarted on her furosemide and enalapril. Which one of the following probably happened to gentamicin half-life in AB during hospitalization?",
+                    "options": [
+                            "Her clearance increased, which increased her V<sub>d</sub> and decreased half-life",
+                            "Her clearance increased, which increased elimination rate constant and decreased half-life",
+                            "Her V<sub>d</sub> decreased, which increased clearance and decreased half-life",
+                            "Her V<sub>d</sub> decreased, which increased elimination rate constant and decreased half-life"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[25기말 미출제 4 | 중복: 24기말-12, 23기말-19, 22기말-12]",
+                    "text": "49. A 42-year-old man is admitted to the hospital with status epilepticus that was successfully treated with IV lorazepam. His physician asked the pharmacy to calculate an IV phenytoin loading dose. What IV loading dose would you recommend to achieve a phenytoin concentration of approximately 20 mg/L? Assume that the patient's V<sub>d</sub> = 45 L.",
+                    "options": [
+                            "900 mg",
+                            "1000 mg",
+                            "1200 mg",
+                            "1500 mg"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이 및 정오: IV LD = (45 L × 20 mg/L) / (0.92 × 1) = 978.3 mg ≈ 1000 mg (23기말-19 해설의 900 mg은 염 계수 S = 0.92를 누락한 오류)."
+            },
+            {
+                    "guideline": "[25기말 미출제 5 | 중복: 24기말-19, 23기말-28]",
+                    "text": "50. Calculate the theophylline clearance for 50 kg patient receiving a continuous IV infusion of aminophylline at 80 mg/hour. The patient's steady-state plasma theophylline concentration with this dose rate is 20 mg/L. Assume that the patient's V<sub>d</sub> = 0.5 L/kg.",
+                    "options": [
+                            "2.5 L/hr",
+                            "3.2 L/hr",
+                            "4 L/hr",
+                            "5 L/hr"
+                    ],
+                    "answer": 1,
+                    "explanation": "풀이 및 정오: CL = (80 mg/hr × 0.8) / (20 mg/L) = 3.2 L/hr (24기말-19 해설의 3.2 mg/hour는 단위 오류)."
+            },
+            {
+                    "guideline": "[25기말 미출제 6 | 중복: 24기말-22, 23기말-30]",
+                    "text": "51. Which of the following ICU interventions can alter the pharmacokinetics of medications?<br><br>1. Mechanical ventilation<br>2. Renal Replacement Therapy (RRT)<br>3. Extracorporeal Membrane Oxygenation (ECMO)",
+                    "options": [
+                            "Mechanical ventilation",
+                            "Renal Replacement Therapy (RRT)",
+                            "Extracorporeal Membrane Oxygenation (ECMO)",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6
+            },
+            {
+                    "guideline": "[25기말 미출제 7 | 중복: 24기말-23, 23기말-31 (2025 수업 범위 제외)]",
+                    "text": "52. Which of the following statement(s) is most correct regarding aerosolized antibiotics for pneumonia?",
+                    "options": [
+                            "The guidelines for pneumonia recommend against the use of inhaled antibiotics because of very low-quality evidence.",
+                            "For patients with ventilator-associated pneumonia from methicillin-resistant <i>Staphylococcus aureus</i>, aerosolized vancomycin is recommended as an adjunct to systemic therapy.",
+                            "For patients with community acquired pneumonia, monotherapy with aerosolized tobramycin is recommended for patients with <i>Klebsiella pneumoniae</i>.",
+                            "In patients with hospital-acquired pneumonia with <i>Acinetobacter baumannii</i>, aerosolized colistin is recommended as an adjunct to systemic polymyxins."
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[25기말 미출제 8 | 중복: 24기말-24, 23기말-32]",
+                    "text": "53. Which factor significantly contributes to the complexity of dose optimization in critically ill patients?",
+                    "options": [
+                            "Minimal risk of drug-drug interactions (DDIs)",
+                            "Pathophysiologic changes associated with critical illness",
+                            "A single underlying disorder for medication targeting",
+                            "Consistent drug penetration across various tissues"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[25기말 미출제 9 | 24중-47 단독 (주관식)]",
+                    "type": "essay",
+                    "text": "54. A 15-year-old girl weighing 37.8 kg, diagnosed with acute lymphoblastic leukemia, underwent an allogeneic hematopoietic stem cell transplant 20 days ago. She had persistent fever starting 3 days ago during treatment. A chest X-ray revealed consolidation in the right lower lobe, and antifungal treatment was initiated under suspicion of fungal pneumonia. After administering a loading dose of Voriconazole inj 350 mg twice, she was given a maintenance dose of 310 mg every 12 hours. On the third day of treatment, the patient complained of difficulty seeing. On the fourth day of treatment, the voriconazole trough concentration was 6.5 mg/L. Assess the appropriateness of the dosing of voriconazole therapy.",
+                    "options": [],
+                    "modelAnswer": "Voriconazole의 목표 trough 범위(1–5.5 mg/L)를 초과한 6.5 mg/L의 고농도 상태이며, 투여 3일째 나타난 시각장애(difficulty seeing)는 약물 과다 노출에 의한 독성 증상이다. 소아·청소년은 대사 변이가 커 용량 반응 예측이 어렵고 현재 유지용량은 환자에게 과용량이므로, 유지용량 감량 또는 투여 간격 조정 후 반복적 TDM을 통한 용량 재설정(및 CYP2C19 유전형·병용약물 검토)이 필요하다."
+            },
+            {
+                    "guideline": "[25기말 미출제 10 | 24중-48 단독 (주관식)]",
+                    "type": "essay",
+                    "text": "55. Discuss and compare once-daily dosing regimens with traditional multiple daily dosing of aminoglycosides, highlighting the advantages and disadvantages of each approach in the treatment of bacterial infections.",
+                    "options": [],
+                    "modelAnswer": "• <b>Once-daily dosing (ODD):</b> 고용량 투여로 높은 C<sub>max</sub>/MIC를 달성해 농도의존적 살균력과 PAE(항생제 후 효과)를 극대화하고, 낮은 trough 농도로 신독성 위험을 줄이며 투약이 간편하다. 반면 심내막염, 수막염, 골수염, 임산부, 혈역학적 불안정 및 V<sub>d</sub> 변화가 큰 환자(화상·복수), 중증 신부전 환자 등에는 적용이 제한적이거나 별도 TDM이 필요하다.<br>• <b>Traditional multiple daily dosing (MDD):</b> 오랜 표준 요법으로 임상 근거가 풍부하며, 심내막염 등 특수 감염 및 중증 환자에서 정밀한 농도 제어에 활용된다. 반면 trough 축적에 따른 신독성 위험이 높고 투약 및 채혈(peak/trough) 관리가 번거롭다."
+            },
+            {
+                    "guideline": "[25기말 미출제 11 | 24기말-30 단독 (그래프 첨부 문항)]",
+                    "text": "56. Which of the following is NOT true about the attached study results? <i>(Escitalopram CYP2C19 유전형별 혈중농도 및 치료실패율 그래프 문항)</i>",
+                    "options": [
+                            "The CYP2C19 genotype did not have a significant impact on therapeutic failure of escitalopram.",
+                            "Significantly higher incidence of treatment failure with escitalopram was observed in CYP2C19 poor metabolizers as well as in CYP2C19 ultrarapid metabolizers.",
+                            "Serum concentrations of escitalopram were increased in CYP2C19 poor metabolizers and decreased in CYP2C19 ultrarapid metabolizers, as compared to normal metabolizers.",
+                            "The CYP2C19 genotype had a significant impact on escitalopram exposure."
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[25기말 미출제 12 | 24기말-31 단독 (2025 시험 범위 제외)]",
+                    "text": "57. What is the assumed CYP2D6 genotype based on the following genetic test results?<br><div style='margin-top:8px; padding:8px 12px; background:#fff; border:1px solid #ced4da; border-radius:4px; font-size:13px;'>• <b>1846 G&gt;A (*4 표지):</b> G/A (이형접합)<br>• <b>100 C&gt;T (*4 및 *10 공통):</b> C/T (이형접합)</div>",
+                    "options": [
+                            "CYP2D6*1/*1",
+                            "CYP2D6*1/*4",
+                            "CYP2D6*1/*10",
+                            "CYP2D6*4/*10"
+                    ],
+                    "answer": 1,
+                    "explanation": "정오 참고: 100 C>T 변이는 *10뿐 아니라 *4 대립유전자에도 동반(cis)되므로 1846 G>A (G/A)와 함께 나타난 이형접합은 *1/*4로 판정합니다 (24기말 파일의 GPT 해설이 유도한 4) *4/*10은 오류)."
+            },
+            {
+                    "guideline": "[25기말 미출제 13 | 24기말-32 단독 (2025 시험 범위 제외)]",
+                    "text": "58. Which of the following is/are potential reason(s) for clopidogrel non-responsiveness?",
+                    "options": [
+                            "High baseline platelet reactivity",
+                            "CYP2C19*2/*2 genotype",
+                            "Concurrent use of a CYP2C19 strong inhibitor (i.e., drug-drug interaction)",
+                            "All of the above"
+                    ],
+                    "answer": 3
+            },
+            {
+                    "guideline": "[25기말 미출제 14 | 24기말-33 단독 (2025 시험 범위 제외)]",
+                    "text": "59. Which of the following genotype is associated with the LOWEST risk of treatment failure in ACS/PCI patients treated with clopidogrel?",
+                    "options": [
+                            "CYP2C19*17/*17",
+                            "CYP2C19*1/*2",
+                            "CYP2C19*1/*3",
+                            "CYP2C19*2/*3"
+                    ],
+                    "answer": 0
+            },
+            {
+                    "guideline": "[25기말 미출제 15 | 24기말-34 단독]",
+                    "text": "60. For digoxin, blood drug concentration alone is sufficient to predict drug efficacy and toxicity.",
+                    "options": [
+                            "True",
+                            "False"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[25기말 미출제 16 | 23기말-20 단독 (22기말-13 중복 / 2025 수업 범위 제외)]",
+                    "text": "61. Which statement(s) is/are true regarding pharmacokinetics of carbamazepine?<br><br>1. CR and SR preparations are bioequivalent in every 12 hours dosing to IR every 6 hours<br>2. Carbamazepine induces its own metabolism, thereby increasing its half-life after chronic therapy<br>3. Initial concentrations that are within the therapeutic range could fall despite continued therapy and good compliance due to autoinduction",
+                    "options": [
+                            "CR and SR preparations are bioequivalent in every 12 hours dosing to IR every 6 hours",
+                            "Carbamazepine induces its own metabolism, thereby increasing its half-life after chronic therapy",
+                            "Initial concentrations that are within the therapeutic range could fall despite continued therapy and good compliance due to autoinduction",
+                            "1, 2",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 5
+            },
+            {
+                    "guideline": "[25기말 미출제 17 | 23기말-21 단독 (2025 수업 범위 제외)]",
+                    "text": "62. After addition of valproic acid to attempt better control of seizures, AB returns 2 weeks later to clinic. AB complains that recently, she is sleepy and feel bad. A carbamazepine concentration is drawn and reported to be 9 mcg/mL. What is your explanation?",
+                    "options": [
+                            "Due to the addition of valproic acid, a CYP3A4 inhibitor, the metabolism of carbamazepine is decreased.",
+                            "Due to the addition of valproic acid, a CYP3A4 inhibitor, the metabolism of carbamazepine is increased.",
+                            "Due to the addition of valproic acid, a CYP3A4 inducer, the metabolism of carbamazepine is decreased.",
+                            "Due to the addition of valproic acid, a CYP3A4 inducer, the metabolism of carbamazepine is increased."
+                    ],
+                    "answer": 0,
+                    "explanation": "참고: 시험 선지 구조상 1번이 정답이나, 실제 임상약동학에서 VPA 병용 시 CBZ 독성의 주 기전은 epoxide hydrolase 억제에 의한 활성 대사체 축적 및 단백결합 치환입니다."
+            },
+            {
+                    "guideline": "[25기말 미출제 18 | 23기말-39 단독]",
+                    "text": "63. Which component should be included in methods section of a scientific article?",
+                    "options": [
+                            "Study objective",
+                            "Study design",
+                            "Strengths of the study",
+                            "Application to patient care"
+                    ],
+                    "answer": 1
+            },
+            {
+                    "guideline": "[25기말 미출제 19 | 23기말-40 단독 (2025 기말 39~45번 저널클럽 문항군으로 세분화됨)]",
+                    "text": "64. Which of the following statement(s) is (are) true regarding pharmacogenetics of voriconazole?<br><br>1. The metabolism and clearance of voriconazole are influenced by CYP2C19 genotype.<br>2. Individuals who are CYP2C19 poor metabolizers exhibit higher drug exposure as compared to normal metabolizers.<br>3. The CYP2C19*1 allele is associated with a normal-functioning CYP2C19 enzyme, while CYP2C19*2 and *3 are the most common alleles associated with enzymatic loss-of-function.",
+                    "options": [
+                            "The metabolism and clearance of voriconazole are influenced by CYP2C19 genotype.",
+                            "Individuals who are CYP2C19 poor metabolizers exhibit higher drug exposure as compared to normal metabolizers.",
+                            "The CYP2C19*1 allele is associated with a normal-functioning CYP2C19 enzyme, while CYP2C19*2 and *3 are the most common alleles associated with enzymatic loss-of-function.",
+                            "1, 2 (원문 조합 선지 누락 — 복원 표기)",
+                            "2, 3",
+                            "1, 3",
+                            "1, 2, 3"
+                    ],
+                    "answer": 6,
+                    "explanation": "참고: 2023 기말 원문 파일에는 4)~7) 조합 선지와 정답 표기가 누락되어 있었으나, 1~3번 진술이 모두 참이므로 조합 선지를 복원하고 7) 1, 2, 3을 정답으로 수록하였습니다."
+            }
+    ];
+
     // 새로 추가된 '2025 임상약동학 5-2 Vancomycin 퀴즈' (20문항)
     const vancomycinQuizData = [
         {
@@ -1041,6 +1802,11 @@
     // 퀴즈 라이브러리 목록 (모든 기존 퀴즈 + 신규 Vancomycin 퀴즈 포함)
     const quizLibrary = [
         {
+            id: 'pk_final_2025_2023',
+            title: '2025-2023 기말 임상약동학',
+            data: final2025to2023QuizData
+        },
+        {
             id: 'pk_vancomycin_2025',
             title: '2025 임상약동학 5-2 Vancomycin 퀴즈',
             data: vancomycinQuizData
@@ -1077,9 +1843,12 @@
         quizLibrary.forEach(quiz => {
             const card = document.createElement('div');
             card.className = 'quiz-card';
+            const essayCnt = quiz.data.filter(q => q.type === 'essay').length;
+            const mcCnt = quiz.data.length - essayCnt;
+            const countLabel = essayCnt > 0 ? `총 ${quiz.data.length}문항 (객관식 ${mcCnt} · 서술형 ${essayCnt})` : `총 ${quiz.data.length}문항`;
             card.innerHTML = `
                 <h3>${quiz.title}</h3>
-                <p>총 ${quiz.data.length}문항</p>
+                <p>${countLabel}</p>
                 <button class="btn btn-primary" onclick="startQuiz('${quiz.id}')">이 퀴즈 풀기</button>
             `;
             grid.appendChild(card);
@@ -1139,7 +1908,7 @@
             const btn = document.createElement('div');
             btn.className = 'nav-btn';
             if (i === currentQuestion) btn.classList.add('active');
-            if (userAnswers[i] !== null && userAnswers[i] !== '') btn.classList.add('answered');
+            if (userAnswers[i] !== null && String(userAnswers[i]).trim() !== '') btn.classList.add('answered');
             if (flaggedQuestions[i]) btn.classList.add('flagged');
             btn.innerText = i + 1;
             btn.onclick = () => { currentQuestion = i; renderQuestion(currentQuestion); };
@@ -1150,7 +1919,7 @@
     function renderQuestion(index) {
         const q = activeQuizData[index];
         document.getElementById('q-number-display').innerText = `Question ${index + 1}`;
-        const hasAns = userAnswers[index] !== null && userAnswers[index] !== '';
+        const hasAns = userAnswers[index] !== null && String(userAnswers[index]).trim() !== '';
         document.getElementById('q-status-display').innerText = hasAns ? 'Answered' : 'Not yet answered';
         document.getElementById('flag-btn-display').innerHTML = flaggedQuestions[index] ? '🚩 Remove flag' : '🚩 Flag question';
         
@@ -1159,21 +1928,38 @@
         
         const container = document.getElementById('options-container');
         container.innerHTML = '';
+        const clearBtn = document.querySelector('.clear-choice');
         
-        q.options.forEach((optText, optIdx) => {
-            const label = document.createElement('label');
-            label.className = 'option-label' + (userAnswers[currentQuestion] === optIdx ? ' selected' : '');
-            label.innerHTML = `
-                <input type="radio" name="quiz-option" value="${optIdx}" ${userAnswers[currentQuestion] === optIdx ? 'checked' : ''}>
-                <span><strong>${optIdx + 1}.</strong> ${optText}</span>
-            `;
-            label.onclick = () => {
-                userAnswers[currentQuestion] = optIdx;
+        if (q.type === 'essay') {
+            if (clearBtn) clearBtn.innerText = 'Clear my answer / 답안 지우기';
+            const textarea = document.createElement('textarea');
+            textarea.className = 'essay-input';
+            textarea.placeholder = '서술형 답안을 입력하세요... (제출 후 모범답안과 비교할 수 있습니다)';
+            textarea.value = userAnswers[currentQuestion] || '';
+            textarea.oninput = (e) => {
+                userAnswers[currentQuestion] = e.target.value;
+                const answeredNow = e.target.value.trim() !== '';
+                document.getElementById('q-status-display').innerText = answeredNow ? 'Answered' : 'Not yet answered';
                 renderNavGrid();
-                renderQuestion(currentQuestion);
             };
-            container.appendChild(label);
-        });
+            container.appendChild(textarea);
+        } else {
+            if (clearBtn) clearBtn.innerText = 'Clear my choice / 선택 취소';
+            q.options.forEach((optText, optIdx) => {
+                const label = document.createElement('label');
+                label.className = 'option-label' + (userAnswers[currentQuestion] === optIdx ? ' selected' : '');
+                label.innerHTML = `
+                    <input type="radio" name="quiz-option" value="${optIdx}" ${userAnswers[currentQuestion] === optIdx ? 'checked' : ''}>
+                    <span><strong>${optIdx + 1}.</strong> ${optText}</span>
+                `;
+                label.onclick = () => {
+                    userAnswers[currentQuestion] = optIdx;
+                    renderNavGrid();
+                    renderQuestion(currentQuestion);
+                };
+                container.appendChild(label);
+            });
+        }
         
         document.getElementById('prev-btn').style.visibility = index === 0 ? 'hidden' : 'visible';
         const next = document.getElementById('next-btn');
@@ -1199,8 +1985,8 @@
     }
 
     function retryIncorrect() {
-        const incorrect = activeQuizData.filter((q, i) => userAnswers[i] !== q.answer);
-        if (incorrect.length === 0) return alert('모두 정답입니다!');
+        const incorrect = activeQuizData.filter((q, i) => q.type !== 'essay' && userAnswers[i] !== q.answer);
+        if (incorrect.length === 0) return alert('객관식 문항이 모두 정답입니다!');
         activeQuizData = incorrect;
         resetQuizState();
         document.getElementById('results-container').style.display = 'none';
@@ -1218,34 +2004,61 @@
         const list = document.getElementById('results-list');
         list.innerHTML = '';
         let score = 0;
+        let mcTotal = 0;
+        let essayTotal = 0;
 
         activeQuizData.forEach((q, i) => {
-            const correct = userAnswers[i] === q.answer;
-            const cText = `${q.answer + 1}. ${q.options[q.answer]}`;
-            let uText = '응답 안 함';
-            if (userAnswers[i] !== null) {
-                uText = `${userAnswers[i] + 1}. ${q.options[userAnswers[i]]}`;
-            }
-            
-            if (correct) score++;
-            
             const item = document.createElement('div');
-            item.className = `result-item ${correct ? 'correct' : 'incorrect'}`;
-            
-            let statusHTML = `<span class="status-badge ${correct ? 'status-correct' : 'status-incorrect'}">${correct ? '✔ 정답' : '✘ 오답'}</span>`;
+            const explanationHTML = q.explanation
+                ? `<div style="margin-top:10px; padding:8px 12px; background:#fff9db; border:1px solid #ffe066; border-radius:4px; font-size:13px; color:#5c4800; line-height:1.5;">💡 ${q.explanation}</div>`
+                : '';
 
-            item.innerHTML = `
-                ${statusHTML}
-                <div style="font-size:13px; color:#0d6efd; font-weight:bold;">${q.guideline || ''}</div>
-                <div style="font-weight:bold; margin:8px 0 15px 0;">${q.text}</div>
-                <div style="color:#6c757d; font-size:14px;">내가 선택한 답:<br> <span style="display:inline-block; margin-top:4px; padding:8px 12px; background:#f8f9fa; border:1px solid #dee2e6; border-radius:4px; width:100%; box-sizing:border-box; color:#333;">${uText}</span></div>
-                <div style="color:#0d6efd; font-weight:bold; font-size:14px; margin-top:10px;">정답:<br> <span style="display:inline-block; margin-top:4px; padding:8px 12px; background:#f0f7ff; border:1px solid #cce1ff; border-radius:4px; width:100%; box-sizing:border-box; color:#333;">${cText}</span></div>
-            `;
+            if (q.type === 'essay') {
+                essayTotal++;
+                const rawAns = userAnswers[i] ? String(userAnswers[i]).trim() : '';
+                const uText = rawAns ? rawAns.replace(/\n/g, '<br>') : '응답 안 함';
+                item.className = 'result-item correct';
+                item.style.borderLeftColor = '#198754';
+                item.innerHTML = `
+                    <span class="status-badge" style="color:#198754;">📝 서술형 문항 (모범답안 대조)</span>
+                    <div style="font-size:13px; color:#0d6efd; font-weight:bold;">${q.guideline || ''}</div>
+                    <div style="font-weight:bold; margin:8px 0 15px 0;">${q.text}</div>
+                    <div style="color:#6c757d; font-size:14px;">내가 작성한 답:<br> <span style="display:inline-block; margin-top:4px; padding:8px 12px; background:#f8f9fa; border:1px solid #dee2e6; border-radius:4px; width:100%; box-sizing:border-box; color:#333; line-height:1.5;">${uText}</span></div>
+                    <div style="color:#198754; font-weight:bold; font-size:14px; margin-top:10px;">모범답안:<br> <span style="display:inline-block; margin-top:4px; padding:10px 12px; background:#f1f9f5; border:1px solid #badbcc; border-radius:4px; width:100%; box-sizing:border-box; color:#222; font-weight:normal; line-height:1.6;">${q.modelAnswer}</span></div>
+                    ${explanationHTML}
+                `;
+            } else {
+                mcTotal++;
+                const correct = userAnswers[i] === q.answer;
+                const cText = `${q.answer + 1}. ${q.options[q.answer]}`;
+                let uText = '응답 안 함';
+                if (userAnswers[i] !== null) {
+                    uText = `${userAnswers[i] + 1}. ${q.options[userAnswers[i]]}`;
+                }
+                if (correct) score++;
+                
+                item.className = `result-item ${correct ? 'correct' : 'incorrect'}`;
+                const statusHTML = `<span class="status-badge ${correct ? 'status-correct' : 'status-incorrect'}">${correct ? '✔ 정답' : '✘ 오답'}</span>`;
+
+                item.innerHTML = `
+                    ${statusHTML}
+                    <div style="font-size:13px; color:#0d6efd; font-weight:bold;">${q.guideline || ''}</div>
+                    <div style="font-weight:bold; margin:8px 0 15px 0;">${q.text}</div>
+                    <div style="color:#6c757d; font-size:14px;">내가 선택한 답:<br> <span style="display:inline-block; margin-top:4px; padding:8px 12px; background:#f8f9fa; border:1px solid #dee2e6; border-radius:4px; width:100%; box-sizing:border-box; color:#333;">${uText}</span></div>
+                    <div style="color:#0d6efd; font-weight:bold; font-size:14px; margin-top:10px;">정답:<br> <span style="display:inline-block; margin-top:4px; padding:8px 12px; background:#f0f7ff; border:1px solid #cce1ff; border-radius:4px; width:100%; box-sizing:border-box; color:#333;">${cText}</span></div>
+                    ${explanationHTML}
+                `;
+            }
             list.appendChild(item);
         });
         
-        document.getElementById('score-display').innerText = `${activeQuizData.length}문항 중 ${score}문항 정답 (${Math.round(score/activeQuizData.length*100)}%)`;
-        document.getElementById('retry-incorrect-btn').style.display = score === activeQuizData.length ? 'none' : 'inline-block';
+        const pct = mcTotal > 0 ? Math.round(score / mcTotal * 100) : 100;
+        if (essayTotal > 0) {
+            document.getElementById('score-display').innerText = `객관식 ${mcTotal}문항 중 ${score}문항 정답 (${pct}%) · 서술형 ${essayTotal}문항 별도 확인`;
+        } else {
+            document.getElementById('score-display').innerText = `${mcTotal}문항 중 ${score}문항 정답 (${pct}%)`;
+        }
+        document.getElementById('retry-incorrect-btn').style.display = score === mcTotal ? 'none' : 'inline-block';
     }
 
     // 초기 화면 자동 실행
