@@ -168,7 +168,491 @@
 </div>
 
 <script>
-    // 1. 2025 기초약무실습 중간고사 퀴즈 데이터 (40문항)[cite: 14]
+    // 0. 2025 기말 기초약무실습 다빈도 퀴즈 데이터 (40문항)
+    const final2025QuizData = [
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "1. What is a clinical use of carbamazepine?",
+                "options": [
+                        "Hypertension",
+                        "Depression",
+                        "Neuropathy",
+                        "Asthma"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "2. What is diphenhydramine most commonly used for?",
+                "options": [
+                        "Diabetes",
+                        "Allergic reactions",
+                        "Bacterial infection",
+                        "Hypertension"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "3. Doxycycline is mainly used to treat:",
+                "options": [
+                        "Parasitic infections",
+                        "Bacterial infections",
+                        "Viral infections",
+                        "Fungal infections"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "4. Quetiapine is primarily indicated for:",
+                "options": [
+                        "Epilepsy",
+                        "Alzheimer’s disease",
+                        "Schizophrenia",
+                        "Parkinson’s disease"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "5. What is the main indication for caspofungin?",
+                "options": [
+                        "Tuberculosis",
+                        "Invasive fungal infections",
+                        "Viral hepatitis",
+                        "Bacterial pneumonia"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "6. Ketorolac is mainly prescribed for:",
+                "options": [
+                        "Chronic neuropathic pain",
+                        "Migraine prevention",
+                        "Cancer-related pain",
+                        "Severe acute pain"
+                ],
+                "answer": 3,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "7. Donepezil is used in the treatment of:",
+                "options": [
+                        "Stroke",
+                        "Alzheimer’s disease",
+                        "Parkinson’s disease",
+                        "Schizophrenia"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "8. Tacrolimus is primarily used to:",
+                "options": [
+                        "Treat diabetes",
+                        "Treat hypertension",
+                        "Lower cholesterol",
+                        "Prevent organ transplant rejection"
+                ],
+                "answer": 3,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "9. For which condition is zolpidem commonly indicated?",
+                "options": [
+                        "Allergic reactions",
+                        "High blood pressure",
+                        "Insomnia",
+                        "Type 2 diabetes"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "10. What condition is commonly treated with valproic acid?",
+                "options": [
+                        "Asthma",
+                        "Osteoporosis",
+                        "Epilepsy",
+                        "Hypothyroidism"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "11. For which medical condition is valsartan primarily indicated?",
+                "options": [
+                        "Hypertension",
+                        "High cholesterol",
+                        "Rheumatoid arthritis",
+                        "Hypothyroidism"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "12. What is the primary medical condition for which sumatriptan is indicated?",
+                "options": [
+                        "Allergic rhinitis",
+                        "Angina",
+                        "Chronic obstructive pulmonary disease",
+                        "Migraine headaches"
+                ],
+                "answer": 3,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "13. What is the primary medical condition for which olanzapine is indicated?",
+                "options": [
+                        "Depression",
+                        "Schizophrenia",
+                        "Anxiety",
+                        "ADHD"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "14. What is the primary medical condition for which methimazole is indicated?",
+                "options": [
+                        "Hyperthyroidism",
+                        "Thyrotoxicosis",
+                        "Hypothyroidism",
+                        "Thyroid cancer"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "15. For which condition is amiodarone commonly prescribed?",
+                "options": [
+                        "Rheumatoid arthritis",
+                        "Atrial fibrillation",
+                        "Migraine headaches",
+                        "Stroke"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "16. What is the primary medical condition for which metformin is commonly prescribed?",
+                "options": [
+                        "Dyslipidemia",
+                        "Type 2 diabetes",
+                        "Hypertension",
+                        "Hyperthyroidism"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "17. What is the primary medical condition for which loperamide is indicated?",
+                "options": [
+                        "Gastric ulcers",
+                        "Inflammatory bowel disease",
+                        "Diarrhea",
+                        "Constipation"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "18. What is the primary medical condition for which ceftriaxone is commonly prescribed?",
+                "options": [
+                        "Parasitic infections",
+                        "Viral infections",
+                        "Bacterial infections",
+                        "Fungal infections"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "19. For which medical condition is denosumab primarily used?",
+                "options": [
+                        "Gout",
+                        "Osteoporosis",
+                        "Rheumatoid arthritis",
+                        "Osteoarthritis"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "20. What is the primary medical condition for which pantoprazole is commonly prescribed?",
+                "options": [
+                        "Peptic ulcers",
+                        "Pancreatitis",
+                        "Acute diarrhea",
+                        "Crohn’s disease"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "21. What is the primary medical condition for which cetirizine is commonly indicated?",
+                "options": [
+                        "Seasonal allergies and allergic rhinitis",
+                        "Asthma",
+                        "Inflammatory bowel disease",
+                        "Fever"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "22. What is the primary indication for the use of albendazole?",
+                "options": [
+                        "Treatment of fungal infections",
+                        "Treatment of parasitic infections",
+                        "Treatment of bacterial infections",
+                        "Pain relief"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "23. Which of the following medications is commonly used for the treatment of asthma?",
+                "options": [
+                        "Ibuprofen",
+                        "Albuterol",
+                        "Simvastatin",
+                        "Metformin"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "24. What is the primary indication for the use of isotretinoin?",
+                "options": [
+                        "Psoriasis",
+                        "Acne",
+                        "Folliculitis",
+                        "Eczema"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "25. What is the primary indication for the use of simethicone?",
+                "options": [
+                        "Nausea and vomiting",
+                        "Diarrhea",
+                        "Relief of gas and bloating",
+                        "Heartburn"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "26. What is the primary indication for the use of pseudoephedrine?",
+                "options": [
+                        "Management of chronic pain",
+                        "Treatment of high blood pressure",
+                        "Treatment of asthma",
+                        "Relief of nasal congestion"
+                ],
+                "answer": 3,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "27. What is the primary indication for the use of finasteride?",
+                "options": [
+                        "Management of benign prostatic hyperplasia",
+                        "Relief of allergic reactions",
+                        "Treatment of fungal infections",
+                        "Treatment of hypertension"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "28. Which of the following medications is commonly used to treat constipation?",
+                "options": [
+                        "Bisacodyl",
+                        "Metoclopramide",
+                        "Rifaximin",
+                        "Mesalazine"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "29. What is the primary indication for the use of Kayexalate (sodium polystyrene sulfonate)?",
+                "options": [
+                        "Treatment of hyperkalemia",
+                        "Management of constipation",
+                        "Prevention of kidney stones",
+                        "Treatment of hypertension"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "30. Omalizumab is indicated for:",
+                "options": [
+                        "COPD",
+                        "Severe allergic asthma",
+                        "Pulmonary fibrosis",
+                        "Lung cancer"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "31. Tiotropium is mainly used to treat:",
+                "options": [
+                        "Pneumonia",
+                        "COPD",
+                        "Pulmonary embolism",
+                        "Tuberculosis"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "32. Sofosbuvir is used for the treatment of:",
+                "options": [
+                        "Hepatitis C",
+                        "HIV",
+                        "Hepatitis B",
+                        "Influenza"
+                ],
+                "answer": 0,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "33. Ivabradine is used to:",
+                "options": [
+                        "Prevent MI",
+                        "Treat hypertension",
+                        "Prevent stroke",
+                        "Lower heart rate in heart failure"
+                ],
+                "answer": 3,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "34. Sertraline is primarily used to treat:",
+                "options": [
+                        "Schizophrenia",
+                        "Parkinson’s disease",
+                        "Depression",
+                        "Epilepsy"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "35. Latanoprost is used to treat:",
+                "options": [
+                        "Cataracts",
+                        "Glaucoma",
+                        "Macular degeneration",
+                        "Retinal detachment"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "36. Prasugrel is mainly used for:",
+                "options": [
+                        "Anticoagulation in atrial fibrillation",
+                        "Antiplatelet therapy after PCI",
+                        "Thrombolysis",
+                        "Hypertension"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "37. A 45-year-old patient with obesity (BMI 33 kg/m²) is looking for a medication for chronic weight management. Which drug is most appropriate?",
+                "options": [
+                        "Sitagliptin",
+                        "Semaglutide",
+                        "Pioglitazone",
+                        "Metformin"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "38. A patient with end-stage renal disease has hyperphosphatemia. Which medication is most appropriate?",
+                "options": [
+                        "Allopurinol",
+                        "Furosemide",
+                        "Sevelamer",
+                        "Cinacalcet"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "39. A patient with familial hypercholesterolemia has uncontrolled LDL-C despite high-intensity statin therapy. Which drug is most appropriate?",
+                "options": [
+                        "Ezetimibe",
+                        "Niacin",
+                        "Evolocumab",
+                        "Fenofibrate"
+                ],
+                "answer": 2,
+                "type": "multiple"
+        },
+        {
+                "guideline": "[2025 기말 기초약무실습 다빈도]",
+                "text": "40. A patient with moderate to severe rheumatoid arthritis has inadequate response to methotrexate. Which drug is most appropriate?",
+                "options": [
+                        "Allopurinol",
+                        "Adalimumab",
+                        "Acetazolamide",
+                        "Alendronate"
+                ],
+                "answer": 1,
+                "type": "multiple"
+        }
+    ];
+
+    // 1. 2025 기초약무실습 중간고사 퀴즈 데이터 (40문항)
     const mid2025QuizData = [
         {
             guideline: "[2025 기초약무실습 중간]",
@@ -824,8 +1308,13 @@
         });
     }
 
-    // 6. 전체 퀴즈 라이브러리 구성 ('2025 기초약무실습 중간'이 '2024 기초약무실습 중간' 바로 앞에 위치)
+    // 6. 전체 퀴즈 라이브러리 구성
     const quizLibrary = [
+        {
+            id: 'quiz_2025_final',
+            title: '2025 기말 기초약무실습 다빈도',
+            data: final2025QuizData
+        },
         {
             id: 'quiz_2025_mid',
             title: '2025 기초약무실습 중간',
